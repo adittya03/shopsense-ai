@@ -1,0 +1,138 @@
+[
+  {
+    "question": "How many days do I have to return something I don't want?",
+    "expected_doc_ids": [
+      "returns-policy"
+    ],
+    "expected_facts": [
+      "10 days from delivery"
+    ]
+  },
+  {
+    "question": "Can I send back an unopened grooming kit?",
+    "expected_doc_ids": [
+      "returns-policy"
+    ],
+    "expected_facts": [
+      "Personal care items cannot be returned for a change of mind"
+    ]
+  },
+  {
+    "question": "My plate set came chipped. How soon must I tell you?",
+    "expected_doc_ids": [
+      "damaged-defective-wrong-items"
+    ],
+    "expected_facts": [
+      "Within 7 days of delivery"
+    ]
+  },
+  {
+    "question": "Do I need to post a broken item back before I get my money?",
+    "expected_doc_ids": [
+      "damaged-defective-wrong-items"
+    ],
+    "expected_facts": [
+      "No, the claim is processed first",
+      "Keep the item for 7 days"
+    ]
+  },
+  {
+    "question": "How long until a refund shows up on my credit card?",
+    "expected_doc_ids": [
+      "refunds"
+    ],
+    "expected_facts": [
+      "5 to 7 business days"
+    ]
+  },
+  {
+    "question": "How do I get my money back if I paid in cash?",
+    "expected_doc_ids": [
+      "refunds"
+    ],
+    "expected_facts": [
+      "Bank transfer",
+      "3 to 5 business days"
+    ]
+  },
+  {
+    "question": "What is the delivery fee on a ₹300 order?",
+    "expected_doc_ids": [
+      "shipping-and-delivery"
+    ],
+    "expected_facts": [
+      "₹49"
+    ]
+  },
+  {
+    "question": "The app says delivered but I have no parcel. What now?",
+    "expected_doc_ids": [
+      "shipping-and-delivery"
+    ],
+    "expected_facts": [
+      "Check with neighbours and security",
+      "Tell us within 48 hours"
+    ]
+  },
+  {
+    "question": "Can I remove one item from an order I just placed?",
+    "expected_doc_ids": [
+      "cancellations"
+    ],
+    "expected_facts": [
+      "No, cancellation covers the whole order"
+    ]
+  },
+  {
+    "question": "Does the guarantee cover a speaker I dropped in water?",
+    "expected_doc_ids": [
+      "electronics-warranty"
+    ],
+    "expected_facts": [
+      "No, liquid damage is not covered"
+    ]
+  },
+  {
+    "question": "Can I pay in monthly instalments?",
+    "expected_doc_ids": [
+      "payments"
+    ],
+    "expected_facts": [
+      "No, EMI is not accepted"
+    ]
+  },
+  {
+    "question": "How do I put the earbuds into pairing mode?",
+    "expected_doc_ids": [
+      "product-care-and-setup"
+    ],
+    "expected_facts": [
+      "Hold the case button for 3 seconds until the light flashes white"
+    ]
+  },
+  {
+    "question": "My charger smells of burning. Is it safe to keep using?",
+    "expected_doc_ids": [
+      "product-safety"
+    ],
+    "expected_facts": [
+      "No, stop using it",
+      "Unplug it if it is safe to do so"
+    ]
+  },
+  {
+    "question": "Do you have a physical store in Bengaluru?",
+    "expected_doc_ids": [],
+    "expected_facts": []
+  },
+  {
+    "question": "What is the salary of a ShopSense engineer?",
+    "expected_doc_ids": [],
+    "expected_facts": []
+  },
+  {
+    "question": "Do you offer a student discount?",
+    "expected_doc_ids": [],
+    "expected_facts": []
+  }
+]

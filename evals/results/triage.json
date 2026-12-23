@@ -1,0 +1,38 @@
+{
+  "run_at": "2026-12-23T19:04:48+00:00",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "none",
+  "tickets": 45,
+  "metrics": {
+    "intent_accuracy": 1.0,
+    "intent_macro_f1": 1.0,
+    "secondary_intent_accuracy": 1.0,
+    "urgency_accuracy": 0.9767,
+    "critical_recall": 1.0,
+    "sentiment_accuracy": 0.925,
+    "order_id_accuracy": 1.0
+  },
+  "targets": {
+    "intent_accuracy": 0.9,
+    "urgency_accuracy": 0.85,
+    "sentiment_accuracy": 0.85,
+    "order_id_accuracy": 1.0,
+    "critical_recall": 1.0
+  },
+  "usage": {
+    "input_tokens": 47023,
+    "output_tokens": 3549
+  },
+  "mistakes": {
+    "T-009": [
+      "sentiment: expected neutral, got negative"
+    ],
+    "T-018": [
+      "urgency: expected high, got medium",
+      "sentiment: expected neutral, got negative"
+    ],
+    "T-029": [
+      "sentiment: expected neutral, got negative"
+    ]
+  }
+}

@@ -1,0 +1,458 @@
+[
+  {
+    "order_id": "SS-1042",
+    "customer_name": "Priya Nair",
+    "customer_email": "priya.nair@example.com",
+    "status": "delivered",
+    "payment_method": "upi",
+    "order_date": "2026-12-15",
+    "expected_delivery": "2026-12-20",
+    "shipped_date": "2026-12-16",
+    "delivered_date": "2026-12-20",
+    "tracking_number": "DEMO1042IN",
+    "items": [
+      {
+        "sku": "HM-LMP-01",
+        "name": "Glow Table Lamp",
+        "category": "home",
+        "quantity": 1,
+        "unit_price_inr": 1799,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1043",
+    "customer_name": "Arjun Mehta",
+    "customer_email": "arjun.mehta@example.com",
+    "status": "delivered",
+    "payment_method": "card",
+    "order_date": "2026-12-13",
+    "expected_delivery": "2026-12-19",
+    "shipped_date": "2026-12-14",
+    "delivered_date": "2026-12-19",
+    "tracking_number": "DEMO1043IN",
+    "items": [
+      {
+        "sku": "EL-BAR-01",
+        "name": "Home Theatre Soundbar",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 8999,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1044",
+    "customer_name": "Kavya Iyer",
+    "customer_email": "kavya.iyer@example.com",
+    "status": "delivered",
+    "payment_method": "upi",
+    "order_date": "2026-12-12",
+    "expected_delivery": "2026-12-18",
+    "shipped_date": "2026-12-13",
+    "delivered_date": "2026-12-18",
+    "tracking_number": "DEMO1044IN",
+    "items": [
+      {
+        "sku": "EL-SPK-02",
+        "name": "Portable Bluetooth Speaker",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 3499,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1045",
+    "customer_name": "Rohan Das",
+    "customer_email": "rohan.das@example.com",
+    "status": "delivered",
+    "payment_method": "card",
+    "order_date": "2026-11-14",
+    "expected_delivery": "2026-11-20",
+    "shipped_date": "2026-11-16",
+    "delivered_date": "2026-11-20",
+    "tracking_number": "DEMO1045IN",
+    "items": [
+      {
+        "sku": "EL-BUD-01",
+        "name": "ShopSense Buds Wireless Earbuds",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 2499,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1046",
+    "customer_name": "Meera Joshi",
+    "customer_email": "meera.joshi@example.com",
+    "status": "shipped",
+    "payment_method": "upi",
+    "order_date": "2026-12-08",
+    "expected_delivery": "2026-12-14",
+    "shipped_date": "2026-12-10",
+    "delivered_date": null,
+    "tracking_number": "DEMO1046IN",
+    "items": [
+      {
+        "sku": "HM-BED-KG",
+        "name": "Cotton Bedsheet Set, King",
+        "category": "home",
+        "quantity": 1,
+        "unit_price_inr": 2199,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1047",
+    "customer_name": "Imran Sheikh",
+    "customer_email": "imran.sheikh@example.com",
+    "status": "shipped",
+    "payment_method": "card",
+    "order_date": "2026-12-16",
+    "expected_delivery": "2026-12-21",
+    "shipped_date": "2026-12-18",
+    "delivered_date": null,
+    "tracking_number": "DEMO1047IN",
+    "items": [
+      {
+        "sku": "EL-CAM-2K",
+        "name": "2K Webcam",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 4299,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1048",
+    "customer_name": "Ananya Rao",
+    "customer_email": "ananya.rao@example.com",
+    "status": "processing",
+    "payment_method": "upi",
+    "order_date": "2026-12-22",
+    "expected_delivery": "2026-12-28",
+    "shipped_date": null,
+    "delivered_date": null,
+    "tracking_number": null,
+    "items": [
+      {
+        "sku": "KT-COF-01",
+        "name": "Pour-Over Coffee Set",
+        "category": "kitchen",
+        "quantity": 1,
+        "unit_price_inr": 1599,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1049",
+    "customer_name": "Vikram Singh",
+    "customer_email": "vikram.singh@example.com",
+    "status": "shipped",
+    "payment_method": "card",
+    "order_date": "2026-12-20",
+    "expected_delivery": "2026-12-26",
+    "shipped_date": "2026-12-21",
+    "delivered_date": null,
+    "tracking_number": "DEMO1049IN",
+    "items": [
+      {
+        "sku": "EL-CHG-65",
+        "name": "65 W USB-C Charger",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 1899,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1050",
+    "customer_name": "Sneha Kulkarni",
+    "customer_email": "sneha.kulkarni@example.com",
+    "status": "delivered",
+    "payment_method": "card",
+    "order_date": "2026-12-16",
+    "expected_delivery": "2026-12-22",
+    "shipped_date": "2026-12-17",
+    "delivered_date": "2026-12-21",
+    "tracking_number": "DEMO1050IN",
+    "items": [
+      {
+        "sku": "KT-DIN-18",
+        "name": "Ceramic Dinner Set, 18 Pieces",
+        "category": "kitchen",
+        "quantity": 1,
+        "unit_price_inr": 5499,
+        "returnable": true
+      },
+      {
+        "sku": "HM-DIF-01",
+        "name": "Aroma Diffuser",
+        "category": "home",
+        "quantity": 1,
+        "unit_price_inr": 1299,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1051",
+    "customer_name": "Farhan Ali",
+    "customer_email": "farhan.ali@example.com",
+    "status": "delivered",
+    "payment_method": "upi",
+    "order_date": "2026-12-04",
+    "expected_delivery": "2026-12-10",
+    "shipped_date": "2026-12-05",
+    "delivered_date": "2026-12-10",
+    "tracking_number": "DEMO1051IN",
+    "items": [
+      {
+        "sku": "EL-PWR-20",
+        "name": "20,000 mAh Power Bank",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 2299,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1052",
+    "customer_name": "Divya Menon",
+    "customer_email": "divya.menon@example.com",
+    "status": "delivered",
+    "payment_method": "upi",
+    "order_date": "2026-12-11",
+    "expected_delivery": "2026-12-17",
+    "shipped_date": "2026-12-13",
+    "delivered_date": "2026-12-17",
+    "tracking_number": "DEMO1052IN",
+    "items": [
+      {
+        "sku": "PC-TRM-01",
+        "name": "Beard Trimmer Kit",
+        "category": "personal_care",
+        "quantity": 1,
+        "unit_price_inr": 1999,
+        "returnable": false
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1053",
+    "customer_name": "Karan Malhotra",
+    "customer_email": "karan.malhotra@example.com",
+    "status": "processing",
+    "payment_method": "card",
+    "order_date": "2026-12-22",
+    "expected_delivery": "2026-12-28",
+    "shipped_date": null,
+    "delivered_date": null,
+    "tracking_number": null,
+    "items": [
+      {
+        "sku": "KT-DIN-18",
+        "name": "Ceramic Dinner Set, 18 Pieces",
+        "category": "kitchen",
+        "quantity": 1,
+        "unit_price_inr": 5499,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1054",
+    "customer_name": "Lakshmi Pillai",
+    "customer_email": "lakshmi.pillai@example.com",
+    "status": "delivered",
+    "payment_method": "cod",
+    "order_date": "2026-12-14",
+    "expected_delivery": "2026-12-20",
+    "shipped_date": "2026-12-16",
+    "delivered_date": "2026-12-20",
+    "tracking_number": "DEMO1054IN",
+    "items": [
+      {
+        "sku": "KT-SKL-10",
+        "name": "Cast Iron Skillet, 10 inch",
+        "category": "kitchen",
+        "quantity": 1,
+        "unit_price_inr": 1999,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1055",
+    "customer_name": "Aditya Verma",
+    "customer_email": "aditya.verma@example.com",
+    "status": "delivered",
+    "payment_method": "card",
+    "order_date": "2026-12-10",
+    "expected_delivery": "2026-12-16",
+    "shipped_date": "2026-12-11",
+    "delivered_date": "2026-12-16",
+    "tracking_number": "DEMO1055IN",
+    "items": [
+      {
+        "sku": "EL-SPK-02",
+        "name": "Portable Bluetooth Speaker",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 3499,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1056",
+    "customer_name": "Neha Gupta",
+    "customer_email": "neha.gupta@example.com",
+    "status": "delivered",
+    "payment_method": "upi",
+    "order_date": "2026-12-16",
+    "expected_delivery": "2026-12-21",
+    "shipped_date": "2026-12-17",
+    "delivered_date": "2026-12-21",
+    "tracking_number": "DEMO1056IN",
+    "items": [
+      {
+        "sku": "HM-LMP-01",
+        "name": "Glow Table Lamp",
+        "category": "home",
+        "quantity": 2,
+        "unit_price_inr": 1799,
+        "returnable": true
+      },
+      {
+        "sku": "EL-BUD-01",
+        "name": "ShopSense Buds Wireless Earbuds",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 2499,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1057",
+    "customer_name": "Joseph Thomas",
+    "customer_email": "joseph.thomas@example.com",
+    "status": "processing",
+    "payment_method": "cod",
+    "order_date": "2026-12-23",
+    "expected_delivery": "2026-12-29",
+    "shipped_date": null,
+    "delivered_date": null,
+    "tracking_number": null,
+    "items": [
+      {
+        "sku": "EL-BAR-01",
+        "name": "Home Theatre Soundbar",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 8999,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1058",
+    "customer_name": "Ritu Shah",
+    "customer_email": "ritu.shah@example.com",
+    "status": "shipped",
+    "payment_method": "upi",
+    "order_date": "2026-12-20",
+    "expected_delivery": "2026-12-27",
+    "shipped_date": "2026-12-21",
+    "delivered_date": null,
+    "tracking_number": "DEMO1058IN",
+    "items": [
+      {
+        "sku": "HM-DIF-01",
+        "name": "Aroma Diffuser",
+        "category": "home",
+        "quantity": 1,
+        "unit_price_inr": 1299,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1059",
+    "customer_name": "Sanjay Patil",
+    "customer_email": "sanjay.patil@example.com",
+    "status": "delivered",
+    "payment_method": "card",
+    "order_date": "2026-12-14",
+    "expected_delivery": "2026-12-20",
+    "shipped_date": "2026-12-15",
+    "delivered_date": "2026-12-20",
+    "tracking_number": "DEMO1059IN",
+    "items": [
+      {
+        "sku": "EL-AIR-01",
+        "name": "Air Quality Monitor",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 5000,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1060",
+    "customer_name": "Pooja Reddy",
+    "customer_email": "pooja.reddy@example.com",
+    "status": "delivered",
+    "payment_method": "upi",
+    "order_date": "2026-06-09",
+    "expected_delivery": "2026-06-15",
+    "shipped_date": "2026-06-10",
+    "delivered_date": "2026-06-15",
+    "tracking_number": "DEMO1060IN",
+    "items": [
+      {
+        "sku": "EL-BUD-01",
+        "name": "ShopSense Buds Wireless Earbuds",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 2499,
+        "returnable": true
+      }
+    ]
+  },
+  {
+    "order_id": "SS-1061",
+    "customer_name": "Nikhil Bose",
+    "customer_email": "nikhil.bose@example.com",
+    "status": "processing",
+    "payment_method": "upi",
+    "order_date": "2026-12-23",
+    "expected_delivery": "2026-12-29",
+    "shipped_date": null,
+    "delivered_date": null,
+    "tracking_number": null,
+    "items": [
+      {
+        "sku": "EL-CHG-65",
+        "name": "65 W USB-C Charger",
+        "category": "electronics",
+        "quantity": 1,
+        "unit_price_inr": 1899,
+        "returnable": true
+      }
+    ]
+  }
+]

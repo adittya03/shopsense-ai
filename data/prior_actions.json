@@ -1,0 +1,10 @@
+[
+  {
+    "ticket_id": "T-000",
+    "action_type": "refund",
+    "order_id": "SS-1055",
+    "sku": "EL-SPK-02",
+    "amount_inr": 3499,
+    "reason": "Speaker arrived with a cracked casing. Refunded on an earlier ticket."
+  }
+]

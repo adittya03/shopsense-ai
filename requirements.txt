@@ -1,0 +1,22 @@
+# Python 3.12 or 3.13. Versions checked together on Python 3.13, 23 Dec 2026.
+
+# LLM and retrieval
+openai==3.76.1
+langchain==1.7.1
+langchain-openai==1.8.11
+langchain-chroma==1.2.0
+langchain-text-splitters==1.2.0
+chromadb==1.5.9
+
+# API and UI
+fastapi==0.168.4
+uvicorn==0.58.0
+streamlit==1.69.0
+httpx==0.29.0
+
+# Configuration and validation
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# Tests
+pytest==9.2.0
