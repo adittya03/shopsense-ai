@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from app.config import ConfigurationError, Settings
+from app.config import DATA_DIR, ConfigurationError, Settings
 from app.llm import LLMConfigurationError, LLMOutputError, LLMUnavailableError
 from app.rag import __main__ as command
 from app.rag import generator as generator_module
@@ -286,6 +286,123 @@ def test_every_expected_fact_in_the_evaluation_data_passes_the_check():
 def test_every_passage_supports_its_own_text():
     for chunk in CHUNKS.values():
         assert claimed_numbers(chunk.text) <= stated_numbers(chunk.text)
+
+
+# --- Regressions: repeating the customer's own numbers ------------------------
+#
+# In the first live evaluation these questions were wrongly rejected, because the model
+# repeated a number that only the customer had given. The number check was right to block
+# those drafts, so the prompt was improved. These offline tests confirm the instructions
+# sent, the evidence available and the check itself. Only a live run can show whether the
+# model follows the instructions.
+
+DELIVERY_FEE = "What is the delivery fee on a ₹300 order?"
+SWOLLEN_BATTERY = (
+    "My power bank has swollen, but I bought it two years ago. Is it too late to contact you, "
+    "and should I courier it to you?"
+)
+LATE_CLAIM = (
+    "Since damaged items can be claimed for a whole month, can I still claim for plates that "
+    "were broken when they arrived 4 weeks ago?"
+)
+DELIVERY_CHARGES = "shipping-and-delivery#delivery-charges"
+SAFETY = ("product-safety#what-we-do", "product-safety#what-to-do")
+REPORTING = "damaged-defective-wrong-items#reporting-window"
+
+
+@pytest.mark.parametrize(
+    "question, sources, answer, must_say",
+    [
+        pytest.param(
+            DELIVERY_FEE, [DELIVERY_CHARGES],
+            "Delivery costs ₹49 for your order. It is free on orders of ₹499 or more.",
+            ["₹49 "], id="Q-07",
+        ),
+        pytest.param(
+            SWOLLEN_BATTERY, SAFETY,
+            "It is not too late: our safety team handles reports however long ago you bought the "
+            "product. Please do not charge, use or open the power bank, and do not post or courier "
+            "it. Contact us with your order ID. Our safety team will contact you within 4 hours and "
+            "arrange a suitable collection.",
+            ["not too late", "do not charge", "do not post or courier", "collection"], id="Q-33",
+        ),
+        pytest.param(
+            LATE_CLAIM, [REPORTING],
+            "I'm sorry, but damage must be reported within 7 days of delivery, so it is too late to "
+            "make this claim.",
+            ["within 7 days of delivery"], id="Q-36",
+        ),
+    ],
+)  # fmt: skip
+def test_policy_answer_that_leaves_out_the_customers_number_is_accepted(
+    fake_openai, question, sources, answer, must_say
+):
+    fake_openai.reply = draft(answer, sources)
+    result = generate(sources, question=question)
+    assert result.answerable
+    assert [c.chunk_id for c in result.citations] == list(sources)
+    assert all(text in result.answer for text in must_say)
+    assert "warranty" not in result.answer.lower()
+    # Nothing the customer supplied is repeated as a number, in digits or in words.
+    assert claimed_numbers(question) and not claimed_numbers(question) & claimed_numbers(result.answer)
+
+
+@pytest.mark.parametrize(
+    "question, sources, answer",
+    [
+        pytest.param(DELIVERY_FEE, [DELIVERY_CHARGES],
+                     "Delivery on a ₹300 order costs ₹49.", id="Q-07"),
+        pytest.param(SWOLLEN_BATTERY, SAFETY,
+                     "Even after two years you can contact us. Do not courier it.", id="Q-33-words"),
+        pytest.param(SWOLLEN_BATTERY, SAFETY,
+                     "Even after 2 years you can contact us. Do not courier it.", id="Q-33-digits"),
+        pytest.param(LATE_CLAIM, [REPORTING],
+                     "No. After 4 weeks it is too late, as the limit is 7 days.", id="Q-36-digits"),
+        pytest.param(LATE_CLAIM, [REPORTING],
+                     "No. After four weeks it is too late, as the limit is 7 days.", id="Q-36-words"),
+    ],
+)  # fmt: skip
+def test_repeating_the_customers_number_is_still_blocked(fake_openai, question, sources, answer):
+    fake_openai.reply = draft(answer, sources)
+    with pytest.raises(LLMOutputError, match="number"):
+        generate(sources, question=question)
+
+
+def test_customers_number_may_be_used_when_a_cited_passage_states_it(fake_openai):
+    fake_openai.reply = draft("Yes, refunds above ₹5,000 are checked by a specialist.", [REFUND_REVIEW])
+    assert generate(question="Is a refund above Rs 5000 checked by someone?").answerable
+
+
+def test_regression_questions_are_the_ones_in_the_evaluation():
+    path = DATA_DIR / "rag_eval_cases.json"
+    questions = {c["case_id"]: c["question"] for c in json.loads(path.read_text(encoding="utf-8"))}
+    assert [questions[i] for i in ("Q-07", "Q-33", "Q-36")] == [DELIVERY_FEE, SWOLLEN_BATTERY, LATE_CLAIM]
+
+
+def test_safety_passages_give_no_basis_for_a_warranty_answer():
+    assert all("warranty" not in CHUNKS[chunk_id].embedding_text.lower() for chunk_id in SAFETY)
+
+
+@pytest.mark.parametrize("question", [DELIVERY_FEE, SWOLLEN_BATTERY, LATE_CLAIM])
+def test_instructions_sent_with_these_questions(fake_openai, question):
+    fake_openai.reply = draft(answerable=False)
+    generate(question=question)
+    system = " ".join(messages(fake_openai.requests[0])[0].split())
+    for rule in (
+        "Every policy detail in the answer must be stated in a passage you cite.",
+        "The customer's own numbers are not evidence.",
+        "Never repeat an amount, duration, age, date, quantity or order ID from the question, in "
+        "digits or in words, unless a passage you cite states the same value.",
+        "Otherwise do not say, suggest or guess that the product is or is not covered.",
+        "do not retell the customer's situation",
+        "Never leave out safety steps to be brief.",
+    ):
+        assert rule in system
+
+
+def test_prompt_contains_no_numbers_that_the_model_could_copy():
+    """Also shows that the prompt was not written around the evaluation's own figures."""
+    assert claimed_numbers(SYSTEM_PROMPT) == set()
 
 
 # --- Prompt injection ---------------------------------------------------------
