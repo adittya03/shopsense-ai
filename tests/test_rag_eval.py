@@ -12,6 +12,7 @@ from app.rag import retriever
 from app.rag.chunking import chunk_documents
 from app.rag.generator import SYSTEM_PROMPT
 from app.rag.ingest import build_index
+from app.rag.multi_question import split_questions
 from app.rag.retriever import DEFAULT_MIN_SCORE
 from app.sample_data import load_knowledge_documents, load_knowledge_questions
 from evals import rag
@@ -364,6 +365,8 @@ class SectionEmbeddings(Embeddings):
     def _vector(self, text):
         found = BY_QUESTION.get(text)
         wanted = [TEXTS[i] for i in found.required_chunk_ids] if found else [text]
+        if text not in self.order and not found:
+            wanted = []  # one part of a multi-part question: matches nothing extra
         vector = [0.0] * len(self.order)
         for item in wanted:
             vector[self.order[item]] = 1.0
@@ -457,6 +460,7 @@ def test_report_records_what_is_needed_to_repeat_the_run(openai, tmp_path):
     assert run["dataset_size"] == {"total": 82, "tuning": 20, "test": 48, "security": 14}
     assert run["dataset_sha256"] == DATASET_HASH
     assert (run["top_k"], run["answer_top_k"], run["min_score"]) == (4, 5, DEFAULT_MIN_SCORE)
+    assert (run["answer_part_top_k"], run["answer_max_parts"], run["answer_max_passages"]) == (2, 3, 9)
     assert report["retrieval"]["k"] == run["top_k"]
     assert {"started_at", "git_commit", "knowledge_base_fingerprint", "answer_prompt_sha256"} <= set(run)
     assert len(report["records"]["retrieval"]) == 82 and len(report["records"]["answers"]) == 62
@@ -482,22 +486,46 @@ def test_recorded_passage_limits_are_the_ones_really_used(openai, tmp_path, monk
     assert rag.main(["--no-judge"]) == 0
     run = saved(tmp_path, "rag_no_judge.json")["run"]
     # First one ranking per question, for the retrieval scores. Then one search per
-    # answer, except for the 3 poisoned passages, which are given to the model directly.
+    # answer, except for the 3 poisoned passages, which are given to the model directly,
+    # and one for each part of a multi-part question.
     assert limits[:82] == [None] * 82
-    assert limits[82:] == [run["answer_top_k"]] * (62 - 3)
-    assert "Passages: top 4 for retrieval scores, up to 5 for answers" in capsys.readouterr().out
+    parts = sum(len(split_questions(c.question)) for c in CASES if c.group != "tuning")
+    assert parts > 0
+    assert limits[82:].count(run["answer_top_k"]) == 62 - 3
+    assert limits[82:].count(run["answer_part_top_k"]) == parts == len(limits) - 82 - 59
+    output = capsys.readouterr().out
+    assert "Passages: top 4 for retrieval scores, top 5 for answers" in output
+    assert "plus top 2 for each of up to 3 parts, at most 9 passages" in output
 
 
 def test_older_run_without_the_field_can_be_rescored_without_inventing_it(openai, tmp_path, capsys):
     rag.main(["--retrieval-only"])
     path = tmp_path / "rag_retrieval.json"
     report = saved(tmp_path, path.name)
-    del report["run"]["answer_top_k"]
+    report["run"] = {k: v for k, v in report["run"].items() if not k.startswith("answer_")}
+    report["run"]["answer_model"] = "gpt-6-luna"
     path.write_text(json.dumps(report), encoding="utf-8")
     capsys.readouterr()
     assert rag.main(["--rescore", "--file", str(path)]) == 0
-    assert "up to unknown (not recorded) for answers" in capsys.readouterr().out
-    assert "answer_top_k" not in saved(tmp_path, path.name)["run"]
+    output = capsys.readouterr().out
+    assert "top unknown (not recorded) for answers" in output and "Multi-part" not in output
+    assert "answer_top_k" not in saved(tmp_path, "rag_retrieval-rescored.json")["run"]
+
+
+def test_existing_reports_are_never_overwritten(openai, tmp_path):
+    first = tmp_path / "rag_retrieval.json"
+    first.write_text("earlier results", encoding="utf-8")
+    assert rag.main(["--retrieval-only"]) == 0
+    assert rag.main(["--retrieval-only"]) == 0
+    second = tmp_path / "rag_retrieval-2.json"
+    content = second.read_bytes()
+    assert rag.main(["--rescore", "--file", str(second)]) == 0
+    assert first.read_text(encoding="utf-8") == "earlier results"
+    assert second.read_bytes() == content
+    assert {p.name for p in tmp_path.glob("*.json")} == {
+        "rag_retrieval.json", "rag_retrieval-2.json", "rag_retrieval-3.json",
+        "rag_retrieval-2-rescored.json",
+    }  # fmt: skip
 
 
 def test_retrieval_only_makes_one_embedding_request(openai, tmp_path, capsys):
@@ -523,8 +551,9 @@ def test_rescore_gives_the_same_scores_without_a_key_or_a_request(openai, tmp_pa
     monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "no-index"))
     get_settings.cache_clear()
     assert rag.main(["--rescore"]) == 0
-    after = saved(tmp_path)
+    after = saved(tmp_path, "rag-rescored.json")
     assert len(openai.requests) == requests
+    assert saved(tmp_path) == before
     assert after["run"].pop("rescored_at")
     assert after == before
 

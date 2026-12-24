@@ -2,6 +2,7 @@
 
 from app.config import Settings, get_settings
 from app.rag.generator import AnswerGenerator, GroundedAnswer, create_generator
+from app.rag.multi_question import MultiQuestionRetriever
 from app.rag.retriever import Retriever, create_retriever
 from app.schemas import Audience
 
@@ -14,7 +15,9 @@ ANSWER_TOP_K = 5
 class KnowledgeAssistant:
     """Connects retrieval to answer generation for customers."""
 
-    def __init__(self, retriever: Retriever, generator: AnswerGenerator):
+    def __init__(
+        self, retriever: Retriever | MultiQuestionRetriever, generator: AnswerGenerator
+    ):
         self._retriever = retriever
         self._generator = generator
 
@@ -33,4 +36,6 @@ class KnowledgeAssistant:
 
 def create_assistant(settings: Settings | None = None) -> KnowledgeAssistant:
     settings = settings or get_settings()
-    return KnowledgeAssistant(create_retriever(settings), create_generator(settings))
+    # A question with several parts also gets a search for each part.
+    retriever = MultiQuestionRetriever(create_retriever(settings))
+    return KnowledgeAssistant(retriever, create_generator(settings))

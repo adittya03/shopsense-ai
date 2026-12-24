@@ -34,6 +34,13 @@ from app.rag.chunking import Chunk, chunk_documents
 from app.rag.embeddings import SafeEmbeddings
 from app.rag.generator import SYSTEM_PROMPT, claimed_numbers, create_generator, stated_numbers
 from app.rag.ingest import KnowledgeIndexError, find_index_problem, fingerprint
+from app.rag.multi_question import (
+    MAX_PARTS,
+    MAX_PASSAGES,
+    PART_TOP_K,
+    MultiQuestionRetriever,
+    split_questions,
+)
 from app.rag.retriever import DEFAULT_MIN_SCORE, DEFAULT_TOP_K, Retriever
 from app.sample_data import SampleDataError, load_knowledge_documents, load_knowledge_questions
 from app.schemas import Audience, KnowledgeQuestion, RetrievedPassage
@@ -295,9 +302,10 @@ def _usage_entry(
 
 
 def embed_questions(cases: list[EvalCase], embeddings: Embeddings) -> SavedEmbeddings:
-    """Embed every question in one request."""
-    questions = [case.question.strip() for case in cases]
-    return SavedEmbeddings(dict(zip(questions, embeddings.embed_documents(questions), strict=True)))
+    """Embed every question, and the parts of multi-part ones, in one request."""
+    texts = [text for case in cases for text in (case.question.strip(), *split_questions(case.question))]
+    texts = list(dict.fromkeys(texts))
+    return SavedEmbeddings(dict(zip(texts, embeddings.embed_documents(texts), strict=True)))
 
 
 def run_retrieval(cases: list[EvalCase], retriever: Retriever) -> dict[str, RetrievalRecord]:
@@ -317,7 +325,7 @@ def run_retrieval(cases: list[EvalCase], retriever: Retriever) -> dict[str, Retr
 class _RecordingRetriever:
     """Passes searches to the real retriever and remembers what it returned."""
 
-    def __init__(self, retriever: Retriever):
+    def __init__(self, retriever: Retriever | MultiQuestionRetriever):
         self._retriever = retriever
         self.passages: list[RetrievedPassage] = []
 
@@ -340,7 +348,8 @@ class _DraftRecorder(BaseCallbackHandler):
 
 
 def answer_case(
-    case: EvalCase, retriever: Retriever, chunks: dict[str, Chunk], settings: Settings, counter: CallCounter
+    case: EvalCase, retriever: Retriever | MultiQuestionRetriever, chunks: dict[str, Chunk],
+    settings: Settings, counter: CallCounter,
 ) -> AnswerRecord:
     """Answer one question with the real assistant and record what happened."""
     recorder = _DraftRecorder()
@@ -526,12 +535,17 @@ def print_report(report: dict) -> None:
         f"Answers: {run['answer_model']}   Judge: {run['judge_model']}   "
         f"Embeddings: {run['embedding_model']}"
     )
-    # Runs saved before this field existed can still be scored again.
-    answer_top_k = run.get("answer_top_k", "unknown (not recorded)")
+    # Runs saved before these fields existed can still be scored again.
     print(
-        f"Passages: top {run['top_k']} for retrieval scores, up to {answer_top_k} for answers   "
+        f"Passages: top {run['top_k']} for retrieval scores, top "
+        f"{run.get('answer_top_k', 'unknown (not recorded)')} for answers   "
         f"Cutoff: {run['min_score']:.2f}"
     )
+    if "answer_max_parts" in run:
+        print(
+            f"Multi-part questions: plus top {run['answer_part_top_k']} for each of up to "
+            f"{run['answer_max_parts']} parts, at most {run['answer_max_passages']} passages"
+        )
 
     titles = {
         "retrieval": "Retrieval (calculated)",
@@ -621,7 +635,12 @@ def describe_run(
         "judge_reasoning_effort": JUDGE_REASONING_EFFORT if judge_model else None,
         "embedding_model": settings.openai_embedding_model,
         "top_k": DEFAULT_TOP_K,  # for the retrieval scores
-        "answer_top_k": ANSWER_TOP_K,  # the most passages the assistant gives the model
+        # What the assistant gives the model: the top passages for the whole question,
+        # plus some for each part of a multi-part question, up to a limit.
+        "answer_top_k": ANSWER_TOP_K,
+        "answer_part_top_k": PART_TOP_K,
+        "answer_max_parts": MAX_PARTS,
+        "answer_max_passages": MAX_PASSAGES,
         "min_score": DEFAULT_MIN_SCORE,
         "dataset_sha256": dataset_hash,
         "dataset_size": {
@@ -636,6 +655,12 @@ def describe_run(
 
 
 def save_report(report: dict, path: Path) -> None:
+    """Save a report. An existing file is never replaced: "-2", "-3" and so on is added."""
+    number, original = 1, path
+    while path.exists():
+        number += 1
+        path = original.with_name(f"{original.stem}-{number}{original.suffix}")
+
     def convert(value):
         return value.model_dump(mode="json") | (
             {"met": value.met} if isinstance(value, Metric) else {}
@@ -693,7 +718,8 @@ def evaluate(mode: str, judge_model: str, path: Path) -> int:
             answer_cases = [case for case in cases if case.group != Group.TUNING]
             print(f"Answering {len(answer_cases)} questions...")
             counters["answers"] = CallCounter()
-            retriever = Retriever(saved, embedding_model, settings.chroma_path)  # the app's defaults
+            # The same retrieval as the customer-facing assistant, with the app's defaults.
+            retriever = MultiQuestionRetriever(Retriever(saved, embedding_model, settings.chroma_path))
             by_id = {chunk.chunk_id: chunk for chunk in chunks}
             records["answers"] = run_all(
                 answer_cases,
@@ -730,7 +756,7 @@ def evaluate(mode: str, judge_model: str, path: Path) -> int:
 
 
 def rescore(path: Path) -> int:
-    """Score a saved run again. Needs no API key and makes no API call."""
+    """Score a saved run again, into a new file. Needs no API key and makes no API call."""
     cases, checks, dataset_hash, chunks = load_validated_data()
     record_types = {
         "retrieval": RetrievalRecord, "answers": AnswerRecord,
@@ -762,7 +788,7 @@ def rescore(path: Path) -> int:
         "records": records,
     }
     print_report(report)
-    save_report(report, path)
+    save_report(report, path.with_name(f"{path.stem}-rescored{path.suffix}"))
     return exit_code(scores)
 
 
