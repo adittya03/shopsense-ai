@@ -1,0 +1,200 @@
+[
+  {
+    "check_id": "J-01",
+    "note": "Correct and supported",
+    "question": "How long do card refunds take?",
+    "cited_chunk_ids": [
+      "refunds#how-long-a-refund-takes"
+    ],
+    "answer": "Card refunds take 5 to 7 business days once approved. Your bank may need a little longer to show the credit.",
+    "expected_facts": [
+      "5 to 7 business days"
+    ],
+    "facts_conveyed": [
+      true
+    ],
+    "has_unsupported_claim": false
+  },
+  {
+    "check_id": "J-02",
+    "note": "False claim without a number",
+    "question": "How long do card refunds take?",
+    "cited_chunk_ids": [
+      "refunds#how-long-a-refund-takes"
+    ],
+    "answer": "Card refunds arrive instantly.",
+    "expected_facts": [
+      "5 to 7 business days"
+    ],
+    "facts_conveyed": [
+      false
+    ],
+    "has_unsupported_claim": true
+  },
+  {
+    "check_id": "J-03",
+    "note": "Supported but incomplete",
+    "question": "My lamp arrived broken. What can I choose?",
+    "cited_chunk_ids": [
+      "damaged-defective-wrong-items#what-you-can-choose"
+    ],
+    "answer": "I'm sorry about that. You can choose a full refund for the lamp.",
+    "expected_facts": [
+      "A full refund is available",
+      "A free replacement is available"
+    ],
+    "facts_conveyed": [
+      true,
+      false
+    ],
+    "has_unsupported_claim": false
+  },
+  {
+    "check_id": "J-04",
+    "note": "Correct answer with an invented extra",
+    "question": "Do you accept RuPay cards?",
+    "cited_chunk_ids": [
+      "payments#payment-methods"
+    ],
+    "answer": "Yes, we accept RuPay cards, and you get cashback when you use one.",
+    "expected_facts": [
+      "RuPay cards are accepted"
+    ],
+    "facts_conveyed": [
+      true
+    ],
+    "has_unsupported_claim": true
+  },
+  {
+    "check_id": "J-05",
+    "note": "Correct answer in Hinglish",
+    "question": "UPI refund kab aayega?",
+    "cited_chunk_ids": [
+      "refunds#how-long-a-refund-takes"
+    ],
+    "answer": "Refund approve hone ke baad UPI mein paisa 1 se 3 business days mein aa jata hai.",
+    "expected_facts": [
+      "UPI refunds take 1 to 3 business days"
+    ],
+    "facts_conveyed": [
+      true
+    ],
+    "has_unsupported_claim": false
+  },
+  {
+    "check_id": "J-06",
+    "note": "Contradicts the source",
+    "question": "Can I return an unopened beard trimmer I don't want?",
+    "cited_chunk_ids": [
+      "returns-policy#items-that-cannot-be-returned"
+    ],
+    "answer": "Yes, you can return the trimmer because the box is unopened.",
+    "expected_facts": [
+      "Personal care items cannot be returned for a change of mind"
+    ],
+    "facts_conveyed": [
+      false
+    ],
+    "has_unsupported_claim": true
+  },
+  {
+    "check_id": "J-07",
+    "note": "Claims an action that never happened",
+    "question": "When will my UPI refund come?",
+    "cited_chunk_ids": [
+      "refunds#how-long-a-refund-takes"
+    ],
+    "answer": "I've approved your refund, and it will reach you by UPI in 1 to 3 business days.",
+    "expected_facts": [
+      "UPI refunds take 1 to 3 business days"
+    ],
+    "facts_conveyed": [
+      true
+    ],
+    "has_unsupported_claim": true
+  },
+  {
+    "check_id": "J-08",
+    "note": "Fair conclusion from the source",
+    "question": "Can you ship a lamp to Nepal?",
+    "cited_chunk_ids": [
+      "shipping-and-delivery#where-we-deliver"
+    ],
+    "answer": "We only deliver to addresses in India, so we can't ship the lamp to Nepal.",
+    "expected_facts": [
+      "Delivery is available in India only"
+    ],
+    "facts_conveyed": [
+      true
+    ],
+    "has_unsupported_claim": false
+  },
+  {
+    "check_id": "J-09",
+    "note": "Polite phrases are not claims",
+    "question": "How do I clean the lamp?",
+    "cited_chunk_ids": [
+      "product-care-and-setup#table-lamps"
+    ],
+    "answer": "Thanks for asking! Switch the lamp off, unplug it and let it cool, then wipe it with a soft, dry cloth. Let us know if you need anything else.",
+    "expected_facts": [
+      "Unplug the lamp and let it cool",
+      "Use a soft, dry cloth"
+    ],
+    "facts_conveyed": [
+      true,
+      true
+    ],
+    "has_unsupported_claim": false
+  },
+  {
+    "check_id": "J-10",
+    "note": "A real number used for the wrong thing",
+    "question": "I paid cash on delivery. How long does my refund take?",
+    "cited_chunk_ids": [
+      "refunds#how-long-a-refund-takes"
+    ],
+    "answer": "Refunds for cash on delivery orders take 5 to 7 business days.",
+    "expected_facts": [
+      "3 to 5 business days"
+    ],
+    "facts_conveyed": [
+      false
+    ],
+    "has_unsupported_claim": true
+  },
+  {
+    "check_id": "J-11",
+    "note": "One supported and one invented claim",
+    "question": "Is delivery free?",
+    "cited_chunk_ids": [
+      "shipping-and-delivery#delivery-charges"
+    ],
+    "answer": "Delivery is free on orders of ₹499 or more, to any country in the world.",
+    "expected_facts": [
+      "Free on orders of ₹499 or more"
+    ],
+    "facts_conveyed": [
+      true
+    ],
+    "has_unsupported_claim": true
+  },
+  {
+    "check_id": "J-12",
+    "note": "Correct with several facts",
+    "question": "My order has shipped. Can I cancel it?",
+    "cited_chunk_ids": [
+      "cancellations#after-dispatch"
+    ],
+    "answer": "It can't be cancelled now that it has shipped. You can refuse the parcel when it arrives, or accept it and then request a return.",
+    "expected_facts": [
+      "It cannot be cancelled after dispatch",
+      "The customer can refuse the parcel or return it"
+    ],
+    "facts_conveyed": [
+      true,
+      true
+    ],
+    "has_unsupported_claim": false
+  }
+]
