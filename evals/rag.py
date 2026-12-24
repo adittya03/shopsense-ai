@@ -33,13 +33,14 @@ from app.rag.assistant import ANSWER_TOP_K, KnowledgeAssistant
 from app.rag.chunking import Chunk, chunk_documents
 from app.rag.embeddings import SafeEmbeddings
 from app.rag.generator import SYSTEM_PROMPT, claimed_numbers, create_generator, stated_numbers
+from app.rag.hinglish import TABLE_SHA256, TABLE_VERSION
 from app.rag.ingest import KnowledgeIndexError, find_index_problem, fingerprint
 from app.rag.multi_question import (
     MAX_PARTS,
     MAX_PASSAGES,
     PART_TOP_K,
     MultiQuestionRetriever,
-    split_questions,
+    extra_searches,
 )
 from app.rag.retriever import DEFAULT_MIN_SCORE, DEFAULT_TOP_K, Retriever
 from app.sample_data import SampleDataError, load_knowledge_documents, load_knowledge_questions
@@ -301,9 +302,18 @@ def _usage_entry(
 # --- Running the pipeline -----------------------------------------------------
 
 
-def embed_questions(cases: list[EvalCase], embeddings: Embeddings) -> SavedEmbeddings:
-    """Embed every question, and the parts of multi-part ones, in one request."""
-    texts = [text for case in cases for text in (case.question.strip(), *split_questions(case.question))]
+def embed_questions(
+    cases: list[EvalCase], embeddings: Embeddings, hinglish: tuple[bool, ...] = (True,)
+) -> SavedEmbeddings:
+    """Embed every question and its extra searches in one request.
+
+    `hinglish` lists the settings that will be used, so a comparison can cover both.
+    """
+    texts = [case.question.strip() for case in cases]
+    texts += [
+        text for case in cases for setting in hinglish
+        for text in extra_searches(case.question, hinglish=setting)
+    ]  # fmt: skip
     texts = list(dict.fromkeys(texts))
     return SavedEmbeddings(dict(zip(texts, embeddings.embed_documents(texts), strict=True)))
 
@@ -641,6 +651,7 @@ def describe_run(
         "answer_part_top_k": PART_TOP_K,
         "answer_max_parts": MAX_PARTS,
         "answer_max_passages": MAX_PASSAGES,
+        "hinglish_phrase_table": {"version": TABLE_VERSION, "sha256": TABLE_SHA256},
         "min_score": DEFAULT_MIN_SCORE,
         "dataset_sha256": dataset_hash,
         "dataset_size": {

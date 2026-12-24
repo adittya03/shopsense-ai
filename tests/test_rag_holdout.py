@@ -111,7 +111,7 @@ def test_comparison_shows_what_the_part_searches_add(openai, tmp_path, capsys):
 
 
 def test_no_improvement_or_a_worse_answer_fails_the_rules(openai, monkeypatch, tmp_path):
-    monkeypatch.setattr(rag_holdout, "MultiQuestionRetriever", lambda retriever: retriever)
+    monkeypatch.setattr(rag_holdout, "MultiQuestionRetriever", lambda retriever, **_: retriever)
     assert rag_holdout.main([]) == 1
     rules = json.loads((tmp_path / "rag_holdout.json").read_text(encoding="utf-8"))["rules"]
     assert [rule for rule, passed in rules.items() if not passed] == ["more questions have complete evidence"]

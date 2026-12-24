@@ -4,14 +4,18 @@ One search turns the whole question into a single vector, so one part can hide
 another. When a customer clearly asks two or more questions, each part is also
 searched on its own and its best passages are added to the normal results.
 
-The parts are exact pieces of the customer's text. Nothing is translated, rewritten
-or sent to a language model. If the rules are unsure they do not split, and the
-search works exactly as it would without this module.
+The parts are exact pieces of the customer's text. If the rules are unsure they do not
+split, and the search works exactly as it would without this module.
+
+Hinglish questions also need words that the English help pages use, so their parts are
+turned into rough English by a fixed phrase table (see hinglish.py). This affects only
+the extra searches. No language model is involved.
 """
 
 import re
 from itertools import islice
 
+from app.rag.hinglish import is_hinglish, normalise
 from app.rag.retriever import MAX_QUERY_CHARS, Retriever
 from app.schemas import Audience, RetrievedPassage
 
@@ -90,17 +94,51 @@ _VAGUE_WORDS = frozenset(
 
 def split_questions(question: str) -> list[str]:
     """Return the parts to search separately, in order, or [] for a single question."""
-    found: list[str] = []
+    return list(_parts_with_background(question))
+
+
+def extra_searches(question: str, *, hinglish: bool = True) -> list[str]:
+    """Return the texts to search in addition to the whole question.
+
+    For English these are the parts of a multi-part question. For Hinglish, each part
+    is turned into rough English, together with any background sentence just before it.
+    A part that the phrase table does not understand is searched as the customer wrote
+    it. A single Hinglish question gets one extra search, or none if not understood.
+    """
+    parts = _parts_with_background(question)
+    if not hinglish or not is_hinglish(question):
+        return list(parts)
+    if not parts:
+        english = normalise(question[:MAX_QUERY_CHARS])
+        return [english] if english else []
+    searches = [
+        normalise(f"{background} {part}") or part for part, background in parts.items()
+    ]
+    return list(dict.fromkeys(searches))
+
+
+def _parts_with_background(question: str) -> dict[str, str]:
+    """Map each part to the background sentences between it and the part before."""
+    pieces: list[tuple[str, bool]] = []  # (text, whether it is a question or request)
     for sentence in _SENTENCE_END.split(question[:MAX_QUERY_CHARS]):
         clauses = _split_sentence(sentence.strip())
         # A request on its own ("I want to return it.") is background to the questions
         # around it. Joined to a question in one sentence, it is a part of its own.
-        if len(clauses) > 1 or _is_question(clauses[0]):
-            found.extend(clauses)
-    found = [part for part in found if not _SMALL_TALK.search(part)]
-    if len(found) < 2:
-        return []
-    return [part for part in dict.fromkeys(found) if not _is_vague(part)][:MAX_PARTS]
+        is_part = len(clauses) > 1 or _is_question(clauses[0])
+        pieces.extend((clause, is_part) for clause in clauses)
+    pieces = [(text, is_part) for text, is_part in pieces if not (is_part and _SMALL_TALK.search(text))]
+    if sum(is_part for _, is_part in pieces) < 2:
+        return {}
+
+    parts: dict[str, str] = {}
+    background: list[str] = []
+    for text, is_part in pieces:
+        if not is_part:
+            background.append(text)
+        elif not _is_vague(text) and text not in parts:
+            parts[text] = " ".join(background).strip()
+            background = []
+    return dict(list(parts.items())[:MAX_PARTS])
 
 
 def _split_sentence(sentence: str) -> list[str]:
@@ -152,32 +190,39 @@ def _is_vague(part: str) -> bool:
 
 
 class MultiQuestionRetriever:
-    """A Retriever that also searches each part of a multi-part question."""
+    """A Retriever that also runs the extra searches for a question.
 
-    def __init__(self, retriever: Retriever):
+    The options exist so that the evaluation can compare methods.
+    """
+
+    def __init__(
+        self, retriever: Retriever, *, hinglish: bool = True, max_passages: int = MAX_PASSAGES
+    ):
         self._retriever = retriever
+        self._hinglish = hinglish
+        self._max_passages = max_passages
 
     def search(
         self, query: str, *, audience: Audience = Audience.PUBLIC, top_k: int | None = None
     ) -> list[RetrievedPassage]:
-        """Return the normal results, followed by new passages found for each part.
+        """Return the normal results, followed by new passages from the extra searches.
 
-        Every search uses the caller's audience, so the parts can never reach more
+        Every search uses the caller's audience, so extra searches can never reach more
         documents than the question itself. An error in any search is passed on.
         """
         passages = self._retriever.search(query, audience=audience, top_k=top_k)
         results = [
-            self._retriever.search(part, audience=audience, top_k=PART_TOP_K)
-            for part in split_questions(query)
+            self._retriever.search(text, audience=audience, top_k=PART_TOP_K)
+            for text in extra_searches(query, hinglish=self._hinglish)
         ]
         if not results:
             return passages
 
         merged = {passage.chunk_id: passage for passage in passages}
-        # Take the best passage of every part before any second one, so that the
+        # Take the best passage of every search before any second one, so that the
         # limit cannot leave out a whole part.
         for rank in range(PART_TOP_K):
             for found in results:
-                if rank < len(found) and len(merged) < MAX_PASSAGES:
+                if rank < len(found) and len(merged) < self._max_passages:
                     merged.setdefault(found[rank].chunk_id, found[rank])
         return list(merged.values())

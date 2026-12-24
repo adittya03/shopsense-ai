@@ -13,6 +13,7 @@ from app.rag.multi_question import (
     MAX_PASSAGES,
     PART_TOP_K,
     MultiQuestionRetriever,
+    extra_searches,
     split_questions,
 )
 from app.rag.retriever import EmptyQueryError, Retriever
@@ -162,8 +163,9 @@ class FakeRetriever:
 
 
 def search(results, question=Q35, **options):
+    # Plain part searches. Hinglish wording is tested in test_rag_hinglish.py.
     retriever = FakeRetriever(results)
-    found = MultiQuestionRetriever(retriever).search(question, **{"top_k": 5, **options})
+    found = MultiQuestionRetriever(retriever, hinglish=False).search(question, **{"top_k": 5, **options})
     return [p.chunk_id for p in found], retriever, found
 
 
@@ -254,7 +256,7 @@ def make(index, vectors):  # noqa: F811
         def embed_query(self, text):
             return RankedEmbeddings(vectors.get(text, {})).embed_query(text)
 
-    return MultiQuestionRetriever(Retriever(Embeddings({}), MODEL, index))
+    return MultiQuestionRetriever(Retriever(Embeddings({}), MODEL, index), hinglish=False)
 
 
 CROWDED_OUT = {  # five refund and payment sections take every place
@@ -321,5 +323,6 @@ def test_customer_assistant_uses_multi_question_retrieval(fake_openai, index, mo
 
     fake_openai.reply = reply
     assert create_assistant().ask(Q35) == not_found()
-    assert searched == [Q35, *Q35_PARTS]
+    assert searched == [Q35, *extra_searches(Q35)]
+    assert len(searched) == 3
     assert PART_TOP_K == 2

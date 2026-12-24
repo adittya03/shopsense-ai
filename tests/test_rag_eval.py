@@ -11,6 +11,7 @@ from app.llm import LLMOutputError
 from app.rag import retriever
 from app.rag.chunking import chunk_documents
 from app.rag.generator import SYSTEM_PROMPT
+from app.rag.hinglish import TABLE_SHA256
 from app.rag.ingest import build_index
 from app.rag.multi_question import split_questions
 from app.rag.retriever import DEFAULT_MIN_SCORE
@@ -461,6 +462,7 @@ def test_report_records_what_is_needed_to_repeat_the_run(openai, tmp_path):
     assert run["dataset_sha256"] == DATASET_HASH
     assert (run["top_k"], run["answer_top_k"], run["min_score"]) == (4, 5, DEFAULT_MIN_SCORE)
     assert (run["answer_part_top_k"], run["answer_max_parts"], run["answer_max_passages"]) == (2, 3, 9)
+    assert run["hinglish_phrase_table"] == {"version": 1, "sha256": TABLE_SHA256}
     assert report["retrieval"]["k"] == run["top_k"]
     assert {"started_at", "git_commit", "knowledge_base_fingerprint", "answer_prompt_sha256"} <= set(run)
     assert len(report["records"]["retrieval"]) == 82 and len(report["records"]["answers"]) == 62

@@ -1,0 +1,692 @@
+{
+  "name": "ShopSense Hinglish phrase table",
+  "version": 1,
+  "frozen_on": "2026-12-24",
+  "detection": {
+    "minimum_different_markers": 2,
+    "markers": [
+      "hai",
+      "hain",
+      "nahi",
+      "nhi",
+      "kab",
+      "kb",
+      "kaise",
+      "kese",
+      "kya",
+      "kyun",
+      "kyu",
+      "kitna",
+      "kitne",
+      "kitni",
+      "kahan",
+      "kidhar",
+      "kaunsa",
+      "kaunsi",
+      "konsa",
+      "aur",
+      "mein",
+      "mera",
+      "mere",
+      "meri",
+      "mujhe",
+      "karna",
+      "karun",
+      "kar",
+      "gaya",
+      "gya",
+      "gayi",
+      "aaya",
+      "aayega",
+      "milega",
+      "mila",
+      "wapas",
+      "paisa",
+      "paise",
+      "chahiye",
+      "raha",
+      "rha",
+      "rahi",
+      "hoga",
+      "sakta",
+      "sakte",
+      "bahut",
+      "abhi",
+      "tak",
+      "ka",
+      "ki",
+      "ko",
+      "bhi",
+      "kharab",
+      "toota",
+      "batao",
+      "bhai"
+    ],
+    "note": "Words are compared after the spelling rules. Text in Hindi script is not detected."
+  },
+  "spelling_rules": [
+    [
+      "(.)\\1+",
+      "\\1"
+    ],
+    [
+      "w",
+      "v"
+    ],
+    [
+      "z",
+      "j"
+    ],
+    [
+      "ph",
+      "f"
+    ],
+    [
+      "(?<=[aeiou])y(?=[aeiou])",
+      ""
+    ],
+    [
+      "(?<=[aeiou])n$",
+      ""
+    ]
+  ],
+  "content_phrases": {
+    "money back": [
+      "paisa wapas",
+      "paise wapas",
+      "paisa vapsi",
+      "paise vapsi"
+    ],
+    "money": [
+      "paisa",
+      "paise",
+      "pese",
+      "pesa",
+      "rupaye",
+      "rupay",
+      "rupaya"
+    ],
+    "how much money": [
+      "kitne rupaye",
+      "kitne rupay",
+      "kitne paise",
+      "kitna paisa"
+    ],
+    "deducted": [
+      "kat gaya",
+      "kat gya",
+      "kat gaye",
+      "kat gayi",
+      "kat gyi",
+      "kat liya",
+      "kat liye",
+      "kata gaya"
+    ],
+    "two times": [
+      "do baar",
+      "do bar",
+      "2 baar",
+      "2 bar"
+    ],
+    "cash": [
+      "nakad",
+      "nakd"
+    ],
+    "instalments": [
+      "kisht",
+      "kist",
+      "kishto",
+      "kiston"
+    ],
+    "price": [
+      "kimat",
+      "keemat",
+      "daam",
+      "kitne ka",
+      "kitne ki"
+    ],
+    "invoice": [
+      "rasid",
+      "raseed"
+    ],
+    "how to return": [
+      "wapas kaise karun",
+      "wapas kaise karu",
+      "wapas kaise karein",
+      "wapas kaise kare",
+      "wapas kaise hoga"
+    ],
+    "return": [
+      "wapas karna",
+      "wapas karni",
+      "wapas karne",
+      "wapas kar",
+      "wapas krna",
+      "wapas kr",
+      "wapas bhejna",
+      "wapas bhej",
+      "lautana",
+      "lauta",
+      "lautani"
+    ],
+    "back": [
+      "wapas",
+      "wapis",
+      "vapsi"
+    ],
+    "not liked": [
+      "pasand nahi",
+      "pasand nahi aaya",
+      "pasand nahi aayi",
+      "pasand nhi",
+      "pasand nhi aaya"
+    ],
+    "do not want": [
+      "nahi chahiye",
+      "nhi chahiye"
+    ],
+    "unused": [
+      "istemal nahi",
+      "istemaal nahi",
+      "use nahi kiya",
+      "use nahi kari"
+    ],
+    "broken": [
+      "toota",
+      "tuta",
+      "tooti",
+      "tuti",
+      "toote",
+      "toot gaya",
+      "toot gayi",
+      "tut gaya",
+      "tut gayi",
+      "toota hua",
+      "tooti hui"
+    ],
+    "faulty": [
+      "kharab",
+      "khrab"
+    ],
+    "not working": [
+      "kaam nahi kar raha",
+      "kaam nahi kar rahi",
+      "kaam nahi karta",
+      "kaam nhi kr rha",
+      "chal nahi raha",
+      "chal nahi rahi",
+      "nahi chal raha",
+      "nahi chal rahi",
+      "nahi chalta",
+      "chalu nahi ho raha",
+      "on nahi ho raha"
+    ],
+    "stopped working": [
+      "band ho gaya",
+      "band ho gayi",
+      "band pad gaya"
+    ],
+    "wrong": [
+      "galat"
+    ],
+    "wrong item": [
+      "galat saman",
+      "galat samaan",
+      "galat item",
+      "galat product"
+    ],
+    "item": [
+      "saman",
+      "samaan",
+      "cheez",
+      "chiz"
+    ],
+    "replacement": [
+      "badal kar",
+      "badal ke",
+      "badle mein",
+      "dusra bhej",
+      "doosra bhej",
+      "naya bhej"
+    ],
+    "not received": [
+      "nahi mila",
+      "nahi mili",
+      "nahi mile",
+      "nhi mila",
+      "nhi mili",
+      "nahi aaya",
+      "nahi aayi",
+      "nhi aaya",
+      "nhi aya",
+      "nahi pahuncha",
+      "nahi pahunchi",
+      "nhi pahuncha"
+    ],
+    "late": [
+      "der se",
+      "deri",
+      "der ho gayi",
+      "der ho gaya"
+    ],
+    "arrive": [
+      "pahunchega",
+      "pahunchegi",
+      "pahuncha",
+      "pahunchi"
+    ],
+    "change address": [
+      "pata badal",
+      "pata badalna",
+      "pata change",
+      "address badal",
+      "address badalna"
+    ],
+    "abroad": [
+      "videsh",
+      "foreign mein"
+    ],
+    "free": [
+      "muft",
+      "mufat"
+    ],
+    "missed delivery": [
+      "ghar par nahi",
+      "ghar pe nahi"
+    ],
+    "neighbour": [
+      "padosi",
+      "padosi ke"
+    ],
+    "smoke": [
+      "dhuan",
+      "dhua",
+      "dhuaan"
+    ],
+    "burning": [
+      "jalne",
+      "jal raha",
+      "jal rahi",
+      "jal gaya",
+      "jal gayi",
+      "jalna"
+    ],
+    "burning smell": [
+      "jalne ki smell",
+      "jalne ki badbu",
+      "jalne ki boo"
+    ],
+    "bad smell": [
+      "badbu",
+      "badboo"
+    ],
+    "very hot": [
+      "bahut garam",
+      "bohot garam",
+      "zyada garam",
+      "garam ho"
+    ],
+    "swollen": [
+      "phool gaya",
+      "phool gayi",
+      "phul gaya",
+      "phul gayi",
+      "fool gaya"
+    ],
+    "sparks": [
+      "chingari",
+      "chingaari"
+    ],
+    "electric shock": [
+      "current laga",
+      "current lag",
+      "jhatka",
+      "jhatka laga"
+    ],
+    "fire": [
+      "aag",
+      "aag lag"
+    ],
+    "dangerous": [
+      "khatra",
+      "khatarnak"
+    ],
+    "clean": [
+      "saaf karna",
+      "saaf kar",
+      "saaf karun",
+      "saaf"
+    ],
+    "wash": [
+      "dhona",
+      "dho sakte",
+      "dho sakta",
+      "dho"
+    ],
+    "water": [
+      "paani",
+      "pani"
+    ],
+    "repair": [
+      "theek karna",
+      "theek kar",
+      "theek karwana",
+      "thik karna",
+      "thik kar",
+      "theek"
+    ],
+    "year": [
+      "saal"
+    ],
+    "how many days": [
+      "kitne din",
+      "kitne dino",
+      "kitne dinon"
+    ],
+    "how many months": [
+      "kitne mahine",
+      "kitne mahino"
+    ],
+    "how many hours": [
+      "kitne ghante",
+      "kitne ghanto"
+    ],
+    "how long": [
+      "kitne time",
+      "kitna time",
+      "kitna samay",
+      "kitni der",
+      "kitna waqt"
+    ],
+    "two days": [
+      "do din",
+      "do dino"
+    ],
+    "within": [
+      "ke andar",
+      "ke andr"
+    ],
+    "buy": [
+      "kharidna",
+      "kharida",
+      "kharidi",
+      "khareeda",
+      "kharid"
+    ],
+    "gift": [
+      "tohfa",
+      "tohfe"
+    ],
+    "open box": [
+      "dabba khol",
+      "dabba khola",
+      "box khol",
+      "box khola"
+    ],
+    "original box": [
+      "dabba",
+      "dibba"
+    ]
+  },
+  "small_words": {
+    "how": [
+      "kaise",
+      "kese",
+      "kaisa",
+      "kaisi"
+    ],
+    "when": [
+      "kab",
+      "kb"
+    ],
+    "where": [
+      "kahan",
+      "kahaan",
+      "kidhar",
+      "kahan se"
+    ],
+    "what": [
+      "kya"
+    ],
+    "which": [
+      "kaunsa",
+      "kaunsi",
+      "konsa",
+      "konsi"
+    ],
+    "why": [
+      "kyun",
+      "kyu",
+      "kyon"
+    ],
+    "how many": [
+      "kitne"
+    ],
+    "how much": [
+      "kitna",
+      "kitni"
+    ],
+    "get": [
+      "milega",
+      "milegi",
+      "milenge",
+      "mil sakta",
+      "mil sakti",
+      "mil sakte",
+      "milta"
+    ],
+    "came": [
+      "aaya",
+      "aayi"
+    ],
+    "will come": [
+      "aayega",
+      "aayegi",
+      "ayega",
+      "aega",
+      "aayenge"
+    ],
+    "can": [
+      "kar sakte",
+      "kar sakta",
+      "kar sakti",
+      "kr skte",
+      "kr skta",
+      "sakta",
+      "sakte",
+      "sakti"
+    ],
+    "and": [
+      "aur",
+      "or phir"
+    ],
+    "not": [
+      "nahi",
+      "nhi"
+    ],
+    "my": [
+      "mera",
+      "meri",
+      "mere"
+    ],
+    "want": [
+      "chahiye",
+      "chahta",
+      "chahti",
+      "chahte"
+    ],
+    "very": [
+      "bahut",
+      "bohot",
+      "bht"
+    ],
+    "now": [
+      "abhi"
+    ],
+    "until": [
+      "tak"
+    ],
+    "send": [
+      "bhejna",
+      "bhejo",
+      "bhej",
+      "bhejun"
+    ],
+    "": [
+      "hai",
+      "hain",
+      "h",
+      "hoga",
+      "hogi",
+      "honge",
+      "mein",
+      "ka",
+      "ki",
+      "ke",
+      "ko",
+      "toh",
+      "bhi",
+      "hi",
+      "ne",
+      "se",
+      "par",
+      "gaya",
+      "gya",
+      "gayi",
+      "gyi",
+      "gaye",
+      "raha",
+      "rha",
+      "rahi",
+      "rhi",
+      "rahe",
+      "ho",
+      "hun",
+      "hoon",
+      "hu",
+      "tha",
+      "thi",
+      "karun",
+      "karoon",
+      "karu",
+      "karna",
+      "krna",
+      "karni",
+      "karein",
+      "kare",
+      "karo",
+      "kar",
+      "kr",
+      "kiya",
+      "apna",
+      "apni",
+      "apne",
+      "mujhe",
+      "mjhe",
+      "bhai",
+      "please batao",
+      "batao",
+      "bataiye",
+      "koi",
+      "kuch",
+      "wala",
+      "wali",
+      "liye",
+      "lagta",
+      "lagega",
+      "lagti",
+      "yeh",
+      "ye",
+      "woh"
+    ]
+  },
+  "never_translate_alone": [
+    "do",
+    "me",
+    "to",
+    "the",
+    "is",
+    "in",
+    "use",
+    "pair",
+    "bad",
+    "are",
+    "pata",
+    "main"
+  ],
+  "rules": [
+    "Apply only to questions detected as Hinglish. The customer's original question is never changed.",
+    "Match the longest phrase first, from left to right, after applying the spelling rules in order to each lower-case word.",
+    "Words that match nothing stay exactly as typed. An empty meaning removes the word.",
+    "A part is reliable only if at least one content phrase matched. Otherwise search the original part, as today.",
+    "Background sentences before a part are normalised and searched together with that part, and with no later part."
+  ],
+  "examples": [
+    {
+      "input": "Do baar payment kat gaya. Paisa wapas kaise milega",
+      "detected": true,
+      "normalised": "two times payment deducted. money back how get",
+      "reliable": true
+    },
+    {
+      "input": "Paisa waapas kab aega",
+      "detected": true,
+      "normalised": "money back when will come",
+      "reliable": true
+    },
+    {
+      "input": "Speaker wapas kaise karun?",
+      "detected": true,
+      "normalised": "Speaker how to return?",
+      "reliable": true
+    },
+    {
+      "input": "Speaker chal nahi raha hai, kya karun?",
+      "detected": true,
+      "normalised": "Speaker not working what?",
+      "reliable": true
+    },
+    {
+      "input": "Charger se jalne ki smell aa rahi hai kya karun",
+      "detected": true,
+      "normalised": "Charger burning smell aa what",
+      "reliable": true
+    },
+    {
+      "input": "Order nahi chahiye ab",
+      "detected": true,
+      "normalised": "Order do not want ab",
+      "reliable": true
+    },
+    {
+      "input": "Mujhe do lamp chahiye",
+      "detected": true,
+      "normalised": "do lamp want",
+      "reliable": false
+    },
+    {
+      "input": "Tracking mein update kab dikhega",
+      "detected": true,
+      "normalised": "Tracking update when dikhega",
+      "reliable": false
+    },
+    {
+      "input": "Do din mein aayega kya?",
+      "detected": true,
+      "normalised": "two days will come what?",
+      "reliable": true
+    },
+    {
+      "input": "Do you deliver to me?",
+      "detected": false,
+      "normalised": null,
+      "reliable": false
+    },
+    {
+      "input": "How do I pair the earbuds?",
+      "detected": false,
+      "normalised": null,
+      "reliable": false
+    }
+  ]
+}

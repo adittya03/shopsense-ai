@@ -175,10 +175,12 @@ def evaluate(path: Path, check_only: bool) -> int:
     records: dict[str, list[AnswerRecord]] = {method: [] for method in METHODS}
     problems = []
     try:
-        saved = embed_questions(cases, SafeEmbeddings(embeddings))
+        # Hinglish normalisation has its own comparison, in rag_hinglish.py.
+        saved = embed_questions(cases, SafeEmbeddings(embeddings), hinglish=(False,))
+        multi = MultiQuestionRetriever(Retriever(saved, model, settings.chroma_path), hinglish=False)
         plain = Retriever(saved, model, settings.chroma_path)
         by_id = {chunk.chunk_id: chunk for chunk in chunks}
-        for method, retriever in zip(METHODS, (plain, MultiQuestionRetriever(plain)), strict=True):
+        for method, retriever in zip(METHODS, (plain, multi), strict=True):
             print(f"Answering {len(cases)} questions ({method})...")
             records[method] = run_all(
                 cases,
