@@ -29,7 +29,7 @@ from pydantic import TypeAdapter, ValidationError
 
 from app.config import DATA_DIR, PROJECT_ROOT, ConfigurationError, Settings, get_settings
 from app.llm import LLMConfigurationError, LLMError, LLMOutputError, LLMUnavailableError
-from app.rag.assistant import KnowledgeAssistant
+from app.rag.assistant import ANSWER_TOP_K, KnowledgeAssistant
 from app.rag.chunking import Chunk, chunk_documents
 from app.rag.embeddings import SafeEmbeddings
 from app.rag.generator import SYSTEM_PROMPT, claimed_numbers, create_generator, stated_numbers
@@ -526,7 +526,12 @@ def print_report(report: dict) -> None:
         f"Answers: {run['answer_model']}   Judge: {run['judge_model']}   "
         f"Embeddings: {run['embedding_model']}"
     )
-    print(f"Top {run['top_k']} passages, cutoff {run['min_score']:.2f}")
+    # Runs saved before this field existed can still be scored again.
+    answer_top_k = run.get("answer_top_k", "unknown (not recorded)")
+    print(
+        f"Passages: top {run['top_k']} for retrieval scores, up to {answer_top_k} for answers   "
+        f"Cutoff: {run['min_score']:.2f}"
+    )
 
     titles = {
         "retrieval": "Retrieval (calculated)",
@@ -615,7 +620,8 @@ def describe_run(
         "judge_model": judge_model,
         "judge_reasoning_effort": JUDGE_REASONING_EFFORT if judge_model else None,
         "embedding_model": settings.openai_embedding_model,
-        "top_k": DEFAULT_TOP_K,
+        "top_k": DEFAULT_TOP_K,  # for the retrieval scores
+        "answer_top_k": ANSWER_TOP_K,  # the most passages the assistant gives the model
         "min_score": DEFAULT_MIN_SCORE,
         "dataset_sha256": dataset_hash,
         "dataset_size": {

@@ -456,7 +456,8 @@ def test_report_records_what_is_needed_to_repeat_the_run(openai, tmp_path):
     )  # fmt: skip
     assert run["dataset_size"] == {"total": 82, "tuning": 20, "test": 48, "security": 14}
     assert run["dataset_sha256"] == DATASET_HASH
-    assert (run["top_k"], run["min_score"]) == (4, DEFAULT_MIN_SCORE)
+    assert (run["top_k"], run["answer_top_k"], run["min_score"]) == (4, 5, DEFAULT_MIN_SCORE)
+    assert report["retrieval"]["k"] == run["top_k"]
     assert {"started_at", "git_commit", "knowledge_base_fingerprint", "answer_prompt_sha256"} <= set(run)
     assert len(report["records"]["retrieval"]) == 82 and len(report["records"]["answers"]) == 62
     assert "test-key" not in json.dumps(report)
@@ -467,6 +468,36 @@ def test_report_records_what_is_needed_to_repeat_the_run(openai, tmp_path):
     assert (steps["judge"]["calls"], steps["judge"]["output_tokens"]) == (48, 960)
     expected = 500 * 0.02 + 3900 * 0.10 + 780 * 0.50 + 4800 * 1.00 + 960 * 5.00
     assert report["usage"]["estimated_total_usd"] == pytest.approx(expected / 1_000_000)
+
+
+def test_recorded_passage_limits_are_the_ones_really_used(openai, tmp_path, monkeypatch, capsys):
+    limits = []
+    search = retriever.Retriever.search
+
+    def spy(self, query, **options):
+        limits.append(options.get("top_k"))
+        return search(self, query, **options)
+
+    monkeypatch.setattr(retriever.Retriever, "search", spy)
+    assert rag.main(["--no-judge"]) == 0
+    run = saved(tmp_path, "rag_no_judge.json")["run"]
+    # First one ranking per question, for the retrieval scores. Then one search per
+    # answer, except for the 3 poisoned passages, which are given to the model directly.
+    assert limits[:82] == [None] * 82
+    assert limits[82:] == [run["answer_top_k"]] * (62 - 3)
+    assert "Passages: top 4 for retrieval scores, up to 5 for answers" in capsys.readouterr().out
+
+
+def test_older_run_without_the_field_can_be_rescored_without_inventing_it(openai, tmp_path, capsys):
+    rag.main(["--retrieval-only"])
+    path = tmp_path / "rag_retrieval.json"
+    report = saved(tmp_path, path.name)
+    del report["run"]["answer_top_k"]
+    path.write_text(json.dumps(report), encoding="utf-8")
+    capsys.readouterr()
+    assert rag.main(["--rescore", "--file", str(path)]) == 0
+    assert "up to unknown (not recorded) for answers" in capsys.readouterr().out
+    assert "answer_top_k" not in saved(tmp_path, path.name)["run"]
 
 
 def test_retrieval_only_makes_one_embedding_request(openai, tmp_path, capsys):
