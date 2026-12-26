@@ -1,0 +1,13 @@
+{
+  "primary_intent": "damaged_item",
+  "secondary_intents": [],
+  "urgency": "critical",
+  "sentiment": "negative",
+  "entities": {
+    "order_ids": ["SS-1051"],
+    "products": ["power bank"],
+    "amounts_inr": [],
+    "dates": []
+  },
+  "summary": "The customer reports that the power bank became extremely hot and emitted smoke while charging, with children in the room."
+}

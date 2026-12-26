@@ -1,0 +1,13 @@
+{
+  "primary_intent": "general_enquiry",
+  "secondary_intents": [],
+  "urgency": "low",
+  "sentiment": "neutral",
+  "entities": {
+    "order_ids": [],
+    "products": [],
+    "amounts_inr": [],
+    "dates": []
+  },
+  "summary": "The customer asks whether cash on delivery is available and whether it has a maximum order value."
+}
