@@ -75,6 +75,13 @@ def test_passages_go_to_the_generator_unchanged_and_its_answer_is_returned(count
     assert result is generator.result
 
 
+def test_answer_from_known_passages_does_not_search():
+    retriever, generator = RecordingRetriever([]), RecordingGenerator()
+    known = [RetrievedPassage(chunk_id="d#1", doc_id="d", title="T", section="S", text="x", score=0.5)]
+    assert KnowledgeAssistant(retriever, generator).answer(QUESTION, known) is generator.result
+    assert retriever.calls == [] and generator.calls == [(QUESTION, known)]
+
+
 # --- With the real retriever and generator ------------------------------------
 
 

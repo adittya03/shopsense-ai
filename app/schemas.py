@@ -8,9 +8,17 @@ default, because strict mode requires every property to be listed.
 import re
 from datetime import date, datetime
 from enum import StrEnum
-from typing import Annotated, Self
+from typing import Annotated, Any, Self
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_validator,
+)
 
 # --- Enums --------------------------------------------------------------------
 
@@ -199,6 +207,190 @@ class ActionRecord(NewAction):
     action_id: int
     status: ActionStatus
     created_at: datetime
+
+
+# --- Human reviews ------------------------------------------------------------
+#
+# A review keeps what a person needs to decide about an escalated ticket. "Must wait" (the
+# protected orders) and "is asked for" (the proposed actions) are separate, because a
+# critical ticket protects orders without proposing anything.
+
+
+class ProtectionReason(StrEnum):
+    """Why new actions on an order wait for the review."""
+
+    ACTION_NEEDS_APPROVAL = "action_needs_approval"
+    WHOLE_TICKET = "whole_ticket"  # the ticket itself is in doubt, or critical
+    ORDER_UNCLEAR = "order_unclear"  # it could be about any of the customer's orders
+
+
+class ReviewDecision(StrEnum):
+    """A person's decision about one proposed action."""
+
+    PENDING = "pending"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    HANDLED_MANUALLY = "handled_manually"  # a person took over. NOT an approval.
+
+
+class ManualOutcome(StrEnum):
+    """What the person says happened outside this system. It cannot be verified here."""
+
+    REFERRED = "referred"  # passed to a specialist
+    NO_REMEDY = "no_remedy"  # nothing was given
+    SETTLED_OUTSIDE = "settled_outside"  # settled elsewhere, so it must not be paid again
+
+
+class ProtectedOrder(StrictModel):
+    """An order on which new actions wait while the review is open."""
+
+    order_id: OrderId
+    reason: ProtectionReason
+
+
+class NewReviewAction(StrictModel):
+    """A proposed action. It has NOT been performed."""
+
+    order_id: OrderId | None = None  # None if it is not known which order is meant
+    affected_skus: list[str] = []
+    proposal: dict[str, Any]  # the exact request, which is never changed
+
+    @model_validator(mode="after")
+    def check_items(self) -> Self:
+        if self.affected_skus and self.order_id is None:
+            raise ValueError("items are given without their order")
+        if len(set(self.affected_skus)) != len(self.affected_skus):
+            raise ValueError("the same item is listed twice")
+        return self
+
+
+class ReviewAction(NewReviewAction):
+    """A proposed action with the decision about it."""
+
+    position: int
+    decision: ReviewDecision
+    outcome: ManualOutcome | None  # only if handled manually
+    reason: str | None
+    reconsiders_review_id: int | None  # an earlier review that decided against it
+    reconsideration_reason: str | None
+    approved_amount_inr: Rupees
+    recorded_action_ids: list[int]  # only if approved
+
+
+class NewReview(StrictModel):
+    """A review to open for an escalation that is already recorded."""
+
+    review_id: int  # the action_id of the escalation
+    ticket_id: str
+    opened_because: str = Field(min_length=1)
+    evidence_problems: list[str] = []
+    # IDs in the ticket that are not the customer's orders. They protect nothing: otherwise
+    # a stranger could block somebody's order by writing its ID in a ticket.
+    unmatched_order_ids: list[str] = []
+    # Personal data. Both are deleted when the review closes.
+    customer_email: Email
+    ticket_text: str = Field(min_length=1)
+    orders: list[ProtectedOrder] = []
+    actions: list[NewReviewAction] = []
+
+    @model_validator(mode="after")
+    def check_orders(self) -> Self:
+        protected = [order.order_id for order in self.orders]
+        if len(set(protected)) != len(protected):
+            raise ValueError("the same order is protected twice")
+        if unknown := set(protected) & set(self.unmatched_order_ids):
+            raise ValueError(f"{', '.join(sorted(unknown))} cannot be both protected and unmatched")
+        return self
+
+
+class ReviewRecord(StrictModel):
+    """A stored review with its protected orders and proposed actions."""
+
+    review_id: int
+    ticket_id: str
+    opened_because: str
+    evidence_problems: list[str]
+    unmatched_order_ids: list[str]
+    customer_email: Email | None  # None once closed
+    ticket_text: str | None  # None once closed
+    # Who SAYS they decided. This is a note for the audit, not proof of identity.
+    reviewer_name: str | None
+    closed_at: datetime | None  # None while the review is open
+    fingerprint: str | None  # identifies exactly what the reviewer saw
+    outcome: ManualOutcome | None  # only for a closed review without proposed actions
+    reason: str | None
+    orders: list[ProtectedOrder]
+    actions: list[ReviewAction]
+
+
+def _needs_a_word(text: str) -> str:
+    """Only spaces, punctuation or invisible characters explain nothing."""
+    if not any(char.isalnum() for char in text):
+        raise ValueError("must contain at least one letter or digit")
+    return text
+
+
+WrittenText = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=1_000),
+    AfterValidator(_needs_a_word),
+]
+
+
+class ProposalDecision(StrictModel):
+    """What was decided about one proposal, ready to be stored.
+
+    This is not what a reviewer submits. The actions are calculated from policy, and only for
+    an approval. Whether the decision is permitted must be checked before.
+    """
+
+    position: int = Field(gt=0)
+    decision: ReviewDecision
+    outcome: ManualOutcome | None = None  # only if handled manually
+    reason: WrittenText
+    reconsiders_review_id: int | None = None  # the latest review that decided against it
+    reconsideration_reason: WrittenText | None = None
+    actions: list[NewAction] = []  # what an approval records
+
+    @model_validator(mode="after")
+    def check_consistency(self) -> Self:
+        is_approved = self.decision == ReviewDecision.APPROVED
+        if self.decision == ReviewDecision.PENDING:
+            raise ValueError("every proposal needs a decision")
+        if (self.decision == ReviewDecision.HANDLED_MANUALLY) != (self.outcome is not None):
+            raise ValueError("an outcome belongs to a proposal that was handled manually, and only there")
+        if is_approved != bool(self.actions):
+            raise ValueError("an approval records actions, and no other decision does")
+        if any(action.action_type == ActionType.ESCALATION for action in self.actions):
+            raise ValueError("an approval cannot record an escalation")
+        if (self.reconsiders_review_id is None) != (self.reconsideration_reason is None):
+            raise ValueError("reconsidering needs both the earlier review and a reason")
+        if self.reconsiders_review_id is not None and not is_approved:
+            raise ValueError("only an approval reconsiders an earlier decision")
+        return self
+
+
+class ReviewClosing(StrictModel):
+    """All decisions about one review, ready to be stored together."""
+
+    review_id: int
+    # Who SAYS they decided. This is a note for the audit, not proof of identity.
+    reviewer_name: Annotated[WrittenText, Field(max_length=100)]
+    fingerprint: str = Field(pattern=r"^[0-9a-f]{64}$")  # of exactly what the reviewer saw
+    decisions: list[ProposalDecision] = []
+    # Only for a review without proposals
+    outcome: ManualOutcome | None = None
+    reason: WrittenText | None = None
+
+    @model_validator(mode="after")
+    def check_decisions(self) -> Self:
+        if len({decision.position for decision in self.decisions}) != len(self.decisions):
+            raise ValueError("a proposal is decided twice")
+        if (self.outcome is None) != (self.reason is None):
+            raise ValueError("an outcome needs a reason, and the reverse")
+        if bool(self.decisions) == (self.outcome is not None):
+            raise ValueError("give a decision for every proposal, or one outcome if there are none")
+        return self
 
 
 # --- Ticket flow --------------------------------------------------------------

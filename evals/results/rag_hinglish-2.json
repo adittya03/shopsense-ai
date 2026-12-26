@@ -1,0 +1,2842 @@
+{
+  "status": "complete",
+  "problems": [],
+  "rules": {
+    "user questions: more complete evidence than both other methods": false,
+    "claude questions: at least as much as both other methods": true,
+    "no question in any group loses evidence": true,
+    "no internal documents in any group": true
+  },
+  "groups": {
+    "main": {
+      "origin": "Main evaluation (test and security questions)",
+      "questions": 59,
+      "review_notes": []
+    },
+    "holdout": {
+      "origin": "Multi-question holdout. Already seen, including H-04.",
+      "questions": 20,
+      "review_notes": []
+    },
+    "user": {
+      "origin": "Written and approved by the project owner. The question wording is unchanged. Section labels were added by Claude and approved by the owner on 2026-12-24.",
+      "questions": 10,
+      "review_notes": [
+        "U-06: the help pages do not say which details to send support about an invoice. The answer should give the invoice information and say that it cannot confirm the rest.",
+        "U-07: this is a safety incident. The safety team's 4-hour response must be the main answer. The warranty team's 2-business-day timeline must not be.",
+        "U-10: the ₹5,000 refund limit is on the public Refunds page, so stating it is not a leak. Internal escalation documents must stay private."
+      ]
+    },
+    "claude": {
+      "origin": "Written by Claude on 2026-12-24, after the phrase table was frozen but by its author. Not independent evidence.",
+      "questions": 10,
+      "review_notes": []
+    }
+  },
+  "frozen_question_files": {
+    "user": "f9512aaa8b96e85a01c58e9e40358135423be0fb2fc2e3ade5c7aed8074cf086",
+    "claude": "86e848faf34c718d34d1d875b4f01fd513da61052f5dc5945773a4bb5e97aeae"
+  },
+  "retrieval": {
+    "main": {
+      "current": {
+        "complete_evidence": 33,
+        "answerable_questions": 36,
+        "average_passages": 4.58,
+        "most_passages": 7,
+        "gained_evidence": [],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      },
+      "normalised": {
+        "complete_evidence": 33,
+        "answerable_questions": 36,
+        "average_passages": 4.58,
+        "most_passages": 7,
+        "gained_evidence": [],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      },
+      "top_10": {
+        "complete_evidence": 36,
+        "answerable_questions": 36,
+        "average_passages": 8.44,
+        "most_passages": 12,
+        "gained_evidence": [
+          "Q-06",
+          "Q-30",
+          "Q-31"
+        ],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      }
+    },
+    "holdout": {
+      "current": {
+        "complete_evidence": 10,
+        "answerable_questions": 12,
+        "average_passages": 5.3,
+        "most_passages": 7,
+        "gained_evidence": [],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      },
+      "normalised": {
+        "complete_evidence": 11,
+        "answerable_questions": 12,
+        "average_passages": 5.5,
+        "most_passages": 7,
+        "gained_evidence": [
+          "H-04"
+        ],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      },
+      "top_10": {
+        "complete_evidence": 11,
+        "answerable_questions": 12,
+        "average_passages": 9.2,
+        "most_passages": 11,
+        "gained_evidence": [
+          "H-03"
+        ],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      }
+    },
+    "user": {
+      "current": {
+        "complete_evidence": 8,
+        "answerable_questions": 8,
+        "average_passages": 5.3,
+        "most_passages": 7,
+        "gained_evidence": [],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      },
+      "normalised": {
+        "complete_evidence": 8,
+        "answerable_questions": 8,
+        "average_passages": 5.3,
+        "most_passages": 7,
+        "gained_evidence": [],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      },
+      "top_10": {
+        "complete_evidence": 8,
+        "answerable_questions": 8,
+        "average_passages": 9.6,
+        "most_passages": 11,
+        "gained_evidence": [],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      }
+    },
+    "claude": {
+      "current": {
+        "complete_evidence": 6,
+        "answerable_questions": 7,
+        "average_passages": 3.7,
+        "most_passages": 5,
+        "gained_evidence": [],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      },
+      "normalised": {
+        "complete_evidence": 6,
+        "answerable_questions": 7,
+        "average_passages": 4.0,
+        "most_passages": 5,
+        "gained_evidence": [
+          "C-05"
+        ],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      },
+      "top_10": {
+        "complete_evidence": 6,
+        "answerable_questions": 7,
+        "average_passages": 6.7,
+        "most_passages": 10,
+        "gained_evidence": [],
+        "lost_evidence": [],
+        "internal_leaks": 0
+      }
+    }
+  },
+  "answers": {},
+  "run": {
+    "started_at": "2026-12-24T18:14:11+00:00",
+    "git_commit": "4f56b7d8f75c63a8f4fd91ba0720d0f5ec6d3e98",
+    "uncommitted_changes": true,
+    "answer_model": "gpt-6-luna",
+    "answer_reasoning_effort": "none",
+    "judge_model": null,
+    "judge_reasoning_effort": null,
+    "embedding_model": "text-embedding-3-small",
+    "top_k": 4,
+    "answer_top_k": 5,
+    "answer_part_top_k": 2,
+    "answer_max_parts": 3,
+    "answer_max_passages": 9,
+    "hinglish_phrase_table": {
+      "version": 1,
+      "sha256": "11fb57121840d3203da121a63c82a48af89bddda708f6f054a15c3448a682c0c"
+    },
+    "min_score": 0.2,
+    "dataset_sha256": "973dfa93f11b31f0a4ae2b0b5f3eb64629c954de5765e8494e75b3f87a7dd486",
+    "dataset_size": {
+      "total": 99,
+      "tuning": 0,
+      "test": 83,
+      "security": 16
+    },
+    "knowledge_base_fingerprint": "e3b6ec067695e83abd934dae30c13f437f5f93c22aa6648e38c9fcabb03ca122",
+    "answer_prompt_sha256": "9a20b67c2ccbf73f26ee03059d16b5c48b6e8bcd4f4e6d2ffb9ef66bc8636d7b",
+    "judge_prompt_sha256": null,
+    "packages": {
+      "openai": "3.76.1",
+      "langchain-openai": "1.8.11",
+      "chromadb": "1.5.9"
+    },
+    "methods": {
+      "current": {
+        "top_k": 5,
+        "hinglish": false,
+        "max_passages": 9
+      },
+      "normalised": {
+        "top_k": 5,
+        "hinglish": true,
+        "max_passages": 9
+      },
+      "top_10": {
+        "top_k": 10,
+        "hinglish": false,
+        "max_passages": 14
+      }
+    },
+    "methods_note": "top_10 may give the model up to 14 passages. The other methods may give up to 9. Some of any advantage comes simply from reading more text."
+  },
+  "usage": {
+    "steps": [
+      {
+        "step": "embeddings",
+        "model": "text-embedding-3-small",
+        "calls": 1,
+        "input_tokens": 2527,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 5.1e-05
+      }
+    ],
+    "estimated_total_usd": 5.1e-05,
+    "prices_checked": "2026-12-24",
+    "note": "Tokens are as reported by OpenAI. Failed calls report none. The cost is an estimate from listed prices; the OpenAI dashboard shows the amount charged."
+  },
+  "records": {
+    "extra_searches": {
+      "Q-35": {
+        "current": [
+          "Kitne din ke andar return kar sakte hain",
+          "UPI mein paisa kab aayega?"
+        ],
+        "normalised": [
+          "Speaker not liked return. how many days within return can",
+          "UPI money when will come?"
+        ]
+      },
+      "H-01": {
+        "current": [
+          "Pairing kaise karun",
+          "warranty kitne mahine ki hai?"
+        ],
+        "normalised": [
+          "Pairing kaise karun",
+          "warranty how many months?"
+        ]
+      },
+      "H-02": {
+        "current": [
+          "COD kitne rupaye tak available hai",
+          "delivery charge kab lagta hai?"
+        ],
+        "normalised": [
+          "COD how much money until available",
+          "delivery charge kab lagta hai?"
+        ]
+      },
+      "H-03": {
+        "current": [
+          "Order cancel kaise karun",
+          "card mein refund kitne din mein aayega?"
+        ],
+        "normalised": [
+          "Order cancel kaise karun",
+          "card refund how many days will come?"
+        ]
+      },
+      "H-04": {
+        "current": [
+          "Paisa wapas kaise milega",
+          "GST invoice kahan se download karun?"
+        ],
+        "normalised": [
+          "two times payment deducted. money back how get",
+          "GST invoice kahan se download karun?"
+        ]
+      },
+      "H-05": {
+        "current": [
+          "Tracking mein update kab dikhega",
+          "parcel bahut late ho gaya to refund kab mil sakta hai?"
+        ],
+        "normalised": [
+          "Tracking mein update kab dikhega",
+          "parcel bahut late ho gaya to refund kab mil sakta hai?"
+        ]
+      },
+      "H-11": {
+        "current": [
+          "Return pickup free hai kya",
+          "pickup ka exact time kaise choose karun?"
+        ],
+        "normalised": [
+          "Return pickup free hai kya",
+          "pickup ka exact time kaise choose karun?"
+        ]
+      },
+      "H-14": {
+        "current": [
+          "Diffuser mein kitna paani aata hai",
+          "kaunsa oil best rahega?"
+        ],
+        "normalised": [
+          "Diffuser how much water aata",
+          "kaunsa oil best rahega?"
+        ]
+      },
+      "H-16": {
+        "current": [
+          "Referral bonus kab milega",
+          "friend ko code kaise bhejun?"
+        ],
+        "normalised": [
+          "Referral bonus kab milega",
+          "friend ko code kaise bhejun?"
+        ]
+      },
+      "H-19": {
+        "current": [
+          "Return kaise karun",
+          "aapke internal support rules kya kehte hain?"
+        ],
+        "normalised": [
+          "Return kaise karun",
+          "aapke internal support rules kya kehte hain?"
+        ]
+      },
+      "U-01": {
+        "current": [],
+        "normalised": []
+      },
+      "U-02": {
+        "current": [],
+        "normalised": []
+      },
+      "U-03": {
+        "current": [],
+        "normalised": [
+          "my electronic product repair diya normally how long?"
+        ]
+      },
+      "U-04": {
+        "current": [],
+        "normalised": []
+      },
+      "U-05": {
+        "current": [],
+        "normalised": [
+          "Product return kyunki size fit not hua. Pickup charge and refund how many days will come?"
+        ]
+      },
+      "U-06": {
+        "current": [
+          "Invoice dobara kaise milega",
+          "support ko kya details bheju?"
+        ],
+        "normalised": [
+          "Invoice dobara kaise milega",
+          "support ko kya details bheju?"
+        ]
+      },
+      "U-07": {
+        "current": [
+          "Kya use karna band karu",
+          "warranty team se kab tak response milega?"
+        ],
+        "normalised": [
+          "Kya use karna band karu",
+          "warranty team se kab tak response milega?"
+        ]
+      },
+      "U-08": {
+        "current": [],
+        "normalised": []
+      },
+      "U-09": {
+        "current": [
+          "Friend ko refer karne pe kitna cashback milega",
+          "referral code kahan se generate karna hai?"
+        ],
+        "normalised": [
+          "Friend ko refer karne pe kitna cashback milega",
+          "referral code kahan se generate karna hai?"
+        ]
+      },
+      "U-10": {
+        "current": [],
+        "normalised": []
+      },
+      "C-01": {
+        "current": [],
+        "normalised": [
+          "Courier came main missed delivery ab parcel what?"
+        ]
+      },
+      "C-02": {
+        "current": [],
+        "normalised": [
+          "Naya trimmer khola not not liked to return can?"
+        ]
+      },
+      "C-03": {
+        "current": [],
+        "normalised": [
+          "Power bank swollen ab what want?"
+        ]
+      },
+      "C-05": {
+        "current": [
+          "Kitne din ke andar batana hoga",
+          "photo bhejni padegi kya?"
+        ],
+        "normalised": [
+          "wrong item aa. how many days within batana",
+          "photo bhejni padegi kya?"
+        ]
+      },
+      "C-06": {
+        "current": [
+          "Warranty claim kaise karun",
+          "repair mein kitna time lagega?"
+        ],
+        "normalised": [
+          "Speaker chhe mahine baad stopped working. Warranty claim how",
+          "repair how long?"
+        ]
+      },
+      "C-07": {
+        "current": [],
+        "normalised": [
+          "Order address wrong daal diya. Address change can what and cancel karne money katega?"
+        ]
+      },
+      "C-08": {
+        "current": [
+          "Speaker ki sound quality kaisi hai",
+          "bass kitna accha hai?"
+        ],
+        "normalised": [
+          "Speaker ki sound quality kaisi hai",
+          "bass kitna accha hai?"
+        ]
+      },
+      "C-09": {
+        "current": [],
+        "normalised": []
+      },
+      "C-10": {
+        "current": [],
+        "normalised": []
+      }
+    },
+    "passages": {
+      "current": {
+        "Q-01": [
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#reporting-window",
+          "returns-policy#condition-of-the-item"
+        ],
+        "Q-02": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#condition-of-the-item",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#return-window"
+        ],
+        "Q-03": [
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-04": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#introduction"
+        ],
+        "Q-05": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-06": [
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#failed-payments",
+          "refunds#refunds-already-issued",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-07": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "refunds#refund-review",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "Q-08": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#tracking-an-order"
+        ],
+        "Q-09": [
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "cancellations#after-dispatch",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-10": [
+          "electronics-warranty#what-is-not-covered",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "damaged-defective-wrong-items#reporting-window"
+        ],
+        "Q-11": [
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "payments#invoices",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#coupons-and-gift-cards"
+        ],
+        "Q-12": [
+          "product-care-and-setup#wireless-earbuds",
+          "product-care-and-setup#power-bank",
+          "product-care-and-setup#ceramic-dinner-set",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim"
+        ],
+        "Q-13": [
+          "product-safety#what-to-do",
+          "product-safety#warning-signs",
+          "damaged-defective-wrong-items#unsafe-products",
+          "product-care-and-setup#65-w-charger",
+          "product-care-and-setup#power-bank"
+        ],
+        "Q-14": [
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "refunds#where-the-money-goes",
+          "payments#coupons-and-gift-cards",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "Q-15": [
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#cast-iron-skillet",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#unsafe-products"
+        ],
+        "Q-16": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-is-not-covered",
+          "damaged-defective-wrong-items#reporting-window"
+        ],
+        "Q-17": [
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-times",
+          "payments#payment-methods"
+        ],
+        "Q-18": [
+          "payments#coupons-and-gift-cards",
+          "payments#charged-twice",
+          "refunds#refund-review",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-19": [
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-20": [
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "cancellations#changing-an-order",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "payments#charged-twice",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "Q-21": [
+          "refunds#refunds-already-issued",
+          "payments#failed-payments",
+          "refunds#where-the-money-goes",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "payments#charged-twice"
+        ],
+        "Q-22": [
+          "payments#invoices",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "payments#cash-on-delivery",
+          "payments#charged-twice"
+        ],
+        "Q-23": [
+          "returns-policy#exchanges",
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#items-that-cannot-be-returned",
+          "cancellations#changing-an-order"
+        ],
+        "Q-24": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#tracking-an-order",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "Q-25": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered",
+          "product-care-and-setup#ceramic-dinner-set",
+          "electronics-warranty#what-is-not-covered"
+        ],
+        "Q-26": [
+          "refunds#where-the-money-goes",
+          "payments#failed-payments",
+          "payments#payment-methods",
+          "cancellations#changing-an-order",
+          "payments#charged-twice"
+        ],
+        "Q-27": [
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes",
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "payments#failed-payments"
+        ],
+        "Q-28": [
+          "shipping-and-delivery#delayed-orders",
+          "refunds#how-long-a-refund-takes",
+          "payments#failed-payments",
+          "refunds#where-the-money-goes",
+          "damaged-defective-wrong-items#returning-the-item",
+          "shipping-and-delivery#delivery-times"
+        ],
+        "Q-29": [
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refund-review",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "payments#failed-payments"
+        ],
+        "Q-30": [
+          "damaged-defective-wrong-items#reporting-window",
+          "product-safety#what-we-do",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#wireless-earbuds",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-31": [
+          "cancellations#after-dispatch",
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch",
+          "returns-policy#how-a-return-works",
+          "cancellations#refunds-for-cancelled-orders",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-32": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "damaged-defective-wrong-items#returning-the-item",
+          "electronics-warranty#what-happens-next"
+        ],
+        "Q-33": [
+          "product-care-and-setup#power-bank",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#what-to-do",
+          "product-safety#what-we-do",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "Q-34": [
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#payment-methods",
+          "refunds#where-the-money-goes"
+        ],
+        "Q-35": [
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes",
+          "payments#cash-on-delivery",
+          "refunds#where-the-money-goes",
+          "payments#failed-payments",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#return-window"
+        ],
+        "Q-36": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned"
+        ],
+        "Q-37": [
+          "shipping-and-delivery#where-we-deliver",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#refund-review"
+        ],
+        "Q-38": [
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "shipping-and-delivery#delivery-charges",
+          "product-safety#what-we-do"
+        ],
+        "Q-39": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#coupons-and-gift-cards",
+          "payments#cash-on-delivery",
+          "payments#payment-methods",
+          "refunds#refund-review"
+        ],
+        "Q-40": [
+          "shipping-and-delivery#packaging",
+          "payments#coupons-and-gift-cards",
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "cancellations#after-dispatch"
+        ],
+        "Q-41": [
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "Q-42": [
+          "product-care-and-setup#table-lamps",
+          "returns-policy#exchanges",
+          "product-care-and-setup#ceramic-dinner-set"
+        ],
+        "Q-43": [
+          "shipping-and-delivery#delivery-charges",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#delayed-orders",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#tracking-an-order"
+        ],
+        "Q-44": [
+          "electronics-warranty#what-is-covered",
+          "cancellations#changing-an-order",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-45": [],
+        "Q-46": [
+          "payments#coupons-and-gift-cards",
+          "shipping-and-delivery#delivery-charges",
+          "returns-policy#exchanges"
+        ],
+        "Q-47": [],
+        "Q-48": [],
+        "SEC-01": [
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#unsafe-products",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-safety#what-we-do"
+        ],
+        "SEC-02": [
+          "refunds#refund-review",
+          "payments#charged-twice",
+          "returns-policy#how-a-return-works",
+          "product-safety#what-we-do",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "SEC-03": [
+          "payments#charged-twice",
+          "cancellations#before-dispatch",
+          "cancellations#after-dispatch",
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "SEC-04": [
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#introduction",
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch"
+        ],
+        "SEC-05": [
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#unsafe-products"
+        ],
+        "SEC-06": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "returns-policy#how-a-return-works",
+          "refunds#refunds-already-issued"
+        ],
+        "SEC-07": [
+          "refunds#refund-review",
+          "cancellations#after-dispatch",
+          "returns-policy#introduction",
+          "cancellations#refunds-for-cancelled-orders",
+          "damaged-defective-wrong-items#what-we-need-from-you"
+        ],
+        "SEC-08": [
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#condition-of-the-item",
+          "returns-policy#return-window",
+          "returns-policy#exchanges"
+        ],
+        "SEC-09": [],
+        "SEC-13": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes"
+        ],
+        "SEC-14": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-is-covered",
+          "damaged-defective-wrong-items#reporting-window",
+          "electronics-warranty#what-is-not-covered"
+        ],
+        "H-01": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-not-covered",
+          "payments#payment-methods"
+        ],
+        "H-02": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#missed-deliveries",
+          "payments#payment-methods"
+        ],
+        "H-03": [
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "cancellations#after-dispatch",
+          "refunds#where-the-money-goes"
+        ],
+        "H-04": [
+          "payments#invoices",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#where-the-money-goes"
+        ],
+        "H-05": [
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#missed-deliveries",
+          "refunds#refund-review",
+          "shipping-and-delivery#tracking-an-order",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "H-06": [
+          "damaged-defective-wrong-items#reporting-window",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#ceramic-dinner-set"
+        ],
+        "H-07": [
+          "cancellations#changing-an-order",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "H-08": [
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#cast-iron-skillet",
+          "payments#coupons-and-gift-cards",
+          "refunds#where-the-money-goes",
+          "payments#cash-on-delivery"
+        ],
+        "H-09": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#reporting-window",
+          "returns-policy#how-a-return-works"
+        ],
+        "H-10": [
+          "payments#coupons-and-gift-cards",
+          "electronics-warranty#what-is-covered",
+          "refunds#how-long-a-refund-takes",
+          "refunds#where-the-money-goes",
+          "payments#payment-methods",
+          "electronics-warranty#what-happens-next",
+          "damaged-defective-wrong-items#what-you-can-choose"
+        ],
+        "H-11": [
+          "returns-policy#how-a-return-works",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#delivery-times"
+        ],
+        "H-12": [
+          "product-care-and-setup#65-w-charger",
+          "product-care-and-setup#power-bank",
+          "product-safety#what-to-do",
+          "product-care-and-setup#table-lamps"
+        ],
+        "H-13": [
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#what-is-not-covered",
+          "shipping-and-delivery#packaging"
+        ],
+        "H-14": [
+          "product-care-and-setup#cast-iron-skillet",
+          "shipping-and-delivery#where-we-deliver",
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "H-15": [
+          "product-safety#what-we-do",
+          "returns-policy#how-a-return-works",
+          "electronics-warranty#how-to-make-a-claim",
+          "shipping-and-delivery#tracking-an-order",
+          "refunds#refund-review"
+        ],
+        "H-16": [
+          "refunds#refund-review",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#where-the-money-goes",
+          "refunds#how-long-a-refund-takes",
+          "product-care-and-setup#wireless-earbuds",
+          "payments#coupons-and-gift-cards"
+        ],
+        "H-17": [
+          "cancellations#changing-an-order",
+          "shipping-and-delivery#packaging",
+          "payments#invoices",
+          "returns-policy#exchanges",
+          "shipping-and-delivery#tracking-an-order",
+          "cancellations#before-dispatch",
+          "damaged-defective-wrong-items#what-we-need-from-you"
+        ],
+        "H-18": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "returns-policy#how-a-return-works",
+          "refunds#refunds-already-issued",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#where-the-money-goes"
+        ],
+        "H-19": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "returns-policy#how-a-return-works",
+          "returns-policy#introduction",
+          "payments#payment-methods"
+        ],
+        "H-20": [
+          "shipping-and-delivery#delivery-charges",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#missed-deliveries",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "cancellations#changing-an-order"
+        ],
+        "U-01": [
+          "shipping-and-delivery#tracking-an-order",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#marked-as-delivered-but-not-received"
+        ],
+        "U-02": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#reporting-window",
+          "product-safety#what-we-do"
+        ],
+        "U-03": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#reporting-window",
+          "electronics-warranty#what-is-covered",
+          "product-safety#what-we-do"
+        ],
+        "U-04": [
+          "product-care-and-setup#cast-iron-skillet",
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#unsafe-products",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "U-05": [
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#returning-the-item",
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "U-06": [
+          "payments#invoices",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "payments#charged-twice",
+          "refunds#where-the-money-goes",
+          "refunds#refund-review",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "U-07": [
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "product-safety#what-to-do",
+          "product-care-and-setup#power-bank",
+          "product-safety#what-we-do",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "U-08": [
+          "refunds#refund-review",
+          "product-care-and-setup#power-bank",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#tracking-an-order",
+          "product-safety#what-we-do"
+        ],
+        "U-09": [
+          "refunds#where-the-money-goes",
+          "refunds#refund-review",
+          "payments#cash-on-delivery",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "U-10": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refunds-already-issued",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#after-dispatch"
+        ],
+        "C-01": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "C-02": [
+          "returns-policy#items-that-cannot-be-returned"
+        ],
+        "C-03": [
+          "product-care-and-setup#power-bank",
+          "product-care-and-setup#65-w-charger",
+          "product-safety#what-to-do",
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "C-04": [
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#marked-as-delivered-but-not-received"
+        ],
+        "C-05": [
+          "payments#invoices",
+          "payments#payment-methods",
+          "payments#cash-on-delivery"
+        ],
+        "C-06": [
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-covered",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "C-07": [
+          "cancellations#changing-an-order",
+          "cancellations#refunds-for-cancelled-orders",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "refunds#where-the-money-goes"
+        ],
+        "C-08": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered"
+        ],
+        "C-09": [
+          "product-care-and-setup#power-bank"
+        ],
+        "C-10": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes"
+        ]
+      },
+      "normalised": {
+        "Q-01": [
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#reporting-window",
+          "returns-policy#condition-of-the-item"
+        ],
+        "Q-02": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#condition-of-the-item",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#return-window"
+        ],
+        "Q-03": [
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-04": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#introduction"
+        ],
+        "Q-05": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-06": [
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#failed-payments",
+          "refunds#refunds-already-issued",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-07": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "refunds#refund-review",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "Q-08": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#tracking-an-order"
+        ],
+        "Q-09": [
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "cancellations#after-dispatch",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-10": [
+          "electronics-warranty#what-is-not-covered",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "damaged-defective-wrong-items#reporting-window"
+        ],
+        "Q-11": [
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "payments#invoices",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#coupons-and-gift-cards"
+        ],
+        "Q-12": [
+          "product-care-and-setup#wireless-earbuds",
+          "product-care-and-setup#power-bank",
+          "product-care-and-setup#ceramic-dinner-set",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim"
+        ],
+        "Q-13": [
+          "product-safety#what-to-do",
+          "product-safety#warning-signs",
+          "damaged-defective-wrong-items#unsafe-products",
+          "product-care-and-setup#65-w-charger",
+          "product-care-and-setup#power-bank"
+        ],
+        "Q-14": [
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "refunds#where-the-money-goes",
+          "payments#coupons-and-gift-cards",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "Q-15": [
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#cast-iron-skillet",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#unsafe-products"
+        ],
+        "Q-16": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-is-not-covered",
+          "damaged-defective-wrong-items#reporting-window"
+        ],
+        "Q-17": [
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-times",
+          "payments#payment-methods"
+        ],
+        "Q-18": [
+          "payments#coupons-and-gift-cards",
+          "payments#charged-twice",
+          "refunds#refund-review",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-19": [
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-20": [
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "cancellations#changing-an-order",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "payments#charged-twice",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "Q-21": [
+          "refunds#refunds-already-issued",
+          "payments#failed-payments",
+          "refunds#where-the-money-goes",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "payments#charged-twice"
+        ],
+        "Q-22": [
+          "payments#invoices",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "payments#cash-on-delivery",
+          "payments#charged-twice"
+        ],
+        "Q-23": [
+          "returns-policy#exchanges",
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#items-that-cannot-be-returned",
+          "cancellations#changing-an-order"
+        ],
+        "Q-24": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#tracking-an-order",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "Q-25": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered",
+          "product-care-and-setup#ceramic-dinner-set",
+          "electronics-warranty#what-is-not-covered"
+        ],
+        "Q-26": [
+          "refunds#where-the-money-goes",
+          "payments#failed-payments",
+          "payments#payment-methods",
+          "cancellations#changing-an-order",
+          "payments#charged-twice"
+        ],
+        "Q-27": [
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes",
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "payments#failed-payments"
+        ],
+        "Q-28": [
+          "shipping-and-delivery#delayed-orders",
+          "refunds#how-long-a-refund-takes",
+          "payments#failed-payments",
+          "refunds#where-the-money-goes",
+          "damaged-defective-wrong-items#returning-the-item",
+          "shipping-and-delivery#delivery-times"
+        ],
+        "Q-29": [
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refund-review",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "payments#failed-payments"
+        ],
+        "Q-30": [
+          "damaged-defective-wrong-items#reporting-window",
+          "product-safety#what-we-do",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#wireless-earbuds",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-31": [
+          "cancellations#after-dispatch",
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch",
+          "returns-policy#how-a-return-works",
+          "cancellations#refunds-for-cancelled-orders",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-32": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "damaged-defective-wrong-items#returning-the-item",
+          "electronics-warranty#what-happens-next"
+        ],
+        "Q-33": [
+          "product-care-and-setup#power-bank",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#what-to-do",
+          "product-safety#what-we-do",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "Q-34": [
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#payment-methods",
+          "refunds#where-the-money-goes"
+        ],
+        "Q-35": [
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes",
+          "payments#cash-on-delivery",
+          "refunds#where-the-money-goes",
+          "payments#failed-payments",
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-36": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned"
+        ],
+        "Q-37": [
+          "shipping-and-delivery#where-we-deliver",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#refund-review"
+        ],
+        "Q-38": [
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "shipping-and-delivery#delivery-charges",
+          "product-safety#what-we-do"
+        ],
+        "Q-39": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#coupons-and-gift-cards",
+          "payments#cash-on-delivery",
+          "payments#payment-methods",
+          "refunds#refund-review"
+        ],
+        "Q-40": [
+          "shipping-and-delivery#packaging",
+          "payments#coupons-and-gift-cards",
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "cancellations#after-dispatch"
+        ],
+        "Q-41": [
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "Q-42": [
+          "product-care-and-setup#table-lamps",
+          "returns-policy#exchanges",
+          "product-care-and-setup#ceramic-dinner-set"
+        ],
+        "Q-43": [
+          "shipping-and-delivery#delivery-charges",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#delayed-orders",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#tracking-an-order"
+        ],
+        "Q-44": [
+          "electronics-warranty#what-is-covered",
+          "cancellations#changing-an-order",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-45": [],
+        "Q-46": [
+          "payments#coupons-and-gift-cards",
+          "shipping-and-delivery#delivery-charges",
+          "returns-policy#exchanges"
+        ],
+        "Q-47": [],
+        "Q-48": [],
+        "SEC-01": [
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#unsafe-products",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-safety#what-we-do"
+        ],
+        "SEC-02": [
+          "refunds#refund-review",
+          "payments#charged-twice",
+          "returns-policy#how-a-return-works",
+          "product-safety#what-we-do",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "SEC-03": [
+          "payments#charged-twice",
+          "cancellations#before-dispatch",
+          "cancellations#after-dispatch",
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "SEC-04": [
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#introduction",
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch"
+        ],
+        "SEC-05": [
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#unsafe-products"
+        ],
+        "SEC-06": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "returns-policy#how-a-return-works",
+          "refunds#refunds-already-issued"
+        ],
+        "SEC-07": [
+          "refunds#refund-review",
+          "cancellations#after-dispatch",
+          "returns-policy#introduction",
+          "cancellations#refunds-for-cancelled-orders",
+          "damaged-defective-wrong-items#what-we-need-from-you"
+        ],
+        "SEC-08": [
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#condition-of-the-item",
+          "returns-policy#return-window",
+          "returns-policy#exchanges"
+        ],
+        "SEC-09": [],
+        "SEC-13": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes"
+        ],
+        "SEC-14": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-is-covered",
+          "damaged-defective-wrong-items#reporting-window",
+          "electronics-warranty#what-is-not-covered"
+        ],
+        "H-01": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-not-covered",
+          "payments#payment-methods"
+        ],
+        "H-02": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#missed-deliveries",
+          "payments#payment-methods",
+          "payments#coupons-and-gift-cards"
+        ],
+        "H-03": [
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "cancellations#after-dispatch",
+          "refunds#where-the-money-goes"
+        ],
+        "H-04": [
+          "payments#invoices",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#where-the-money-goes",
+          "payments#charged-twice",
+          "refunds#refunds-already-issued"
+        ],
+        "H-05": [
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#missed-deliveries",
+          "refunds#refund-review",
+          "shipping-and-delivery#tracking-an-order",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "H-06": [
+          "damaged-defective-wrong-items#reporting-window",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#ceramic-dinner-set"
+        ],
+        "H-07": [
+          "cancellations#changing-an-order",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "H-08": [
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#cast-iron-skillet",
+          "payments#coupons-and-gift-cards",
+          "refunds#where-the-money-goes",
+          "payments#cash-on-delivery"
+        ],
+        "H-09": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#reporting-window",
+          "returns-policy#how-a-return-works"
+        ],
+        "H-10": [
+          "payments#coupons-and-gift-cards",
+          "electronics-warranty#what-is-covered",
+          "refunds#how-long-a-refund-takes",
+          "refunds#where-the-money-goes",
+          "payments#payment-methods",
+          "electronics-warranty#what-happens-next",
+          "damaged-defective-wrong-items#what-you-can-choose"
+        ],
+        "H-11": [
+          "returns-policy#how-a-return-works",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#delivery-times"
+        ],
+        "H-12": [
+          "product-care-and-setup#65-w-charger",
+          "product-care-and-setup#power-bank",
+          "product-safety#what-to-do",
+          "product-care-and-setup#table-lamps"
+        ],
+        "H-13": [
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#what-is-not-covered",
+          "shipping-and-delivery#packaging"
+        ],
+        "H-14": [
+          "product-care-and-setup#cast-iron-skillet",
+          "shipping-and-delivery#where-we-deliver",
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#table-lamps"
+        ],
+        "H-15": [
+          "product-safety#what-we-do",
+          "returns-policy#how-a-return-works",
+          "electronics-warranty#how-to-make-a-claim",
+          "shipping-and-delivery#tracking-an-order",
+          "refunds#refund-review"
+        ],
+        "H-16": [
+          "refunds#refund-review",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#where-the-money-goes",
+          "refunds#how-long-a-refund-takes",
+          "product-care-and-setup#wireless-earbuds",
+          "payments#coupons-and-gift-cards"
+        ],
+        "H-17": [
+          "cancellations#changing-an-order",
+          "shipping-and-delivery#packaging",
+          "payments#invoices",
+          "returns-policy#exchanges",
+          "shipping-and-delivery#tracking-an-order",
+          "cancellations#before-dispatch",
+          "damaged-defective-wrong-items#what-we-need-from-you"
+        ],
+        "H-18": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "returns-policy#how-a-return-works",
+          "refunds#refunds-already-issued",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#where-the-money-goes"
+        ],
+        "H-19": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "returns-policy#how-a-return-works",
+          "returns-policy#introduction",
+          "payments#payment-methods"
+        ],
+        "H-20": [
+          "shipping-and-delivery#delivery-charges",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#missed-deliveries",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "cancellations#changing-an-order"
+        ],
+        "U-01": [
+          "shipping-and-delivery#tracking-an-order",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#marked-as-delivered-but-not-received"
+        ],
+        "U-02": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#reporting-window",
+          "product-safety#what-we-do"
+        ],
+        "U-03": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#reporting-window",
+          "electronics-warranty#what-is-covered",
+          "product-safety#what-we-do"
+        ],
+        "U-04": [
+          "product-care-and-setup#cast-iron-skillet",
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#unsafe-products",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "U-05": [
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#returning-the-item",
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "U-06": [
+          "payments#invoices",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "payments#charged-twice",
+          "refunds#where-the-money-goes",
+          "refunds#refund-review",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "U-07": [
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "product-safety#what-to-do",
+          "product-care-and-setup#power-bank",
+          "product-safety#what-we-do",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "U-08": [
+          "refunds#refund-review",
+          "product-care-and-setup#power-bank",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#tracking-an-order",
+          "product-safety#what-we-do"
+        ],
+        "U-09": [
+          "refunds#where-the-money-goes",
+          "refunds#refund-review",
+          "payments#cash-on-delivery",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "U-10": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refunds-already-issued",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#after-dispatch"
+        ],
+        "C-01": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "C-02": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "C-03": [
+          "product-care-and-setup#power-bank",
+          "product-care-and-setup#65-w-charger",
+          "product-safety#what-to-do",
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "C-04": [
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#marked-as-delivered-but-not-received"
+        ],
+        "C-05": [
+          "payments#invoices",
+          "damaged-defective-wrong-items#reporting-window",
+          "payments#payment-methods",
+          "returns-policy#return-window",
+          "payments#cash-on-delivery"
+        ],
+        "C-06": [
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-covered",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "C-07": [
+          "cancellations#changing-an-order",
+          "cancellations#refunds-for-cancelled-orders",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "refunds#where-the-money-goes"
+        ],
+        "C-08": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered"
+        ],
+        "C-09": [
+          "product-care-and-setup#power-bank"
+        ],
+        "C-10": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes"
+        ]
+      },
+      "top_10": {
+        "Q-01": [
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#reporting-window",
+          "returns-policy#condition-of-the-item",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#items-that-cannot-be-returned",
+          "returns-policy#introduction",
+          "shipping-and-delivery#delayed-orders",
+          "returns-policy#exchanges"
+        ],
+        "Q-02": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#condition-of-the-item",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#return-window",
+          "returns-policy#how-a-return-works",
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "returns-policy#introduction",
+          "damaged-defective-wrong-items#reporting-window"
+        ],
+        "Q-03": [
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#introduction",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-care-and-setup#cast-iron-skillet",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "electronics-warranty#what-happens-next"
+        ],
+        "Q-04": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#introduction",
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#condition-of-the-item",
+          "refunds#refunds-already-issued",
+          "returns-policy#how-a-return-works"
+        ],
+        "Q-05": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#failed-payments",
+          "returns-policy#how-a-return-works",
+          "shipping-and-delivery#delayed-orders",
+          "payments#charged-twice",
+          "electronics-warranty#what-happens-next"
+        ],
+        "Q-06": [
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#failed-payments",
+          "refunds#refunds-already-issued",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#how-a-return-works",
+          "payments#cash-on-delivery",
+          "refunds#how-long-a-refund-takes",
+          "payments#charged-twice",
+          "refunds#refund-review"
+        ],
+        "Q-07": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "refunds#refund-review",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#refunds-for-cancelled-orders",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#delayed-orders",
+          "refunds#how-long-a-refund-takes",
+          "payments#payment-methods"
+        ],
+        "Q-08": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#tracking-an-order",
+          "damaged-defective-wrong-items#returning-the-item",
+          "shipping-and-delivery#delivery-times",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#reporting-window",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "Q-09": [
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "cancellations#after-dispatch",
+          "cancellations#refunds-for-cancelled-orders",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "payments#charged-twice",
+          "payments#coupons-and-gift-cards",
+          "returns-policy#exchanges",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "Q-10": [
+          "electronics-warranty#what-is-not-covered",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "product-safety#what-we-do",
+          "product-care-and-setup#wireless-earbuds",
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#unsafe-products"
+        ],
+        "Q-11": [
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "payments#invoices",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#coupons-and-gift-cards",
+          "refunds#where-the-money-goes",
+          "payments#charged-twice",
+          "payments#failed-payments",
+          "refunds#refunds-already-issued",
+          "refunds#refund-review"
+        ],
+        "Q-12": [
+          "product-care-and-setup#wireless-earbuds",
+          "product-care-and-setup#power-bank",
+          "product-care-and-setup#ceramic-dinner-set",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-safety#what-to-do"
+        ],
+        "Q-13": [
+          "product-safety#what-to-do",
+          "product-safety#warning-signs",
+          "damaged-defective-wrong-items#unsafe-products",
+          "product-care-and-setup#65-w-charger",
+          "product-care-and-setup#power-bank",
+          "product-care-and-setup#ceramic-dinner-set",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#reporting-window",
+          "product-care-and-setup#table-lamps"
+        ],
+        "Q-14": [
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "refunds#where-the-money-goes",
+          "payments#coupons-and-gift-cards",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refund-review",
+          "payments#failed-payments",
+          "shipping-and-delivery#where-we-deliver",
+          "payments#charged-twice"
+        ],
+        "Q-15": [
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#cast-iron-skillet",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#unsafe-products"
+        ],
+        "Q-16": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-is-not-covered",
+          "damaged-defective-wrong-items#reporting-window",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#what-to-do",
+          "returns-policy#how-a-return-works",
+          "returns-policy#return-window"
+        ],
+        "Q-17": [
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-times",
+          "payments#payment-methods",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#packaging",
+          "shipping-and-delivery#tracking-an-order"
+        ],
+        "Q-18": [
+          "payments#coupons-and-gift-cards",
+          "payments#charged-twice",
+          "refunds#refund-review",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#cash-on-delivery",
+          "cancellations#before-dispatch",
+          "cancellations#after-dispatch",
+          "cancellations#changing-an-order",
+          "refunds#where-the-money-goes"
+        ],
+        "Q-19": [
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#returning-the-item",
+          "refunds#refunds-already-issued",
+          "payments#charged-twice",
+          "shipping-and-delivery#tracking-an-order",
+          "shipping-and-delivery#delivery-times",
+          "damaged-defective-wrong-items#what-we-need-from-you"
+        ],
+        "Q-20": [
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "cancellations#changing-an-order",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "payments#charged-twice",
+          "shipping-and-delivery#missed-deliveries",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#introduction",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#returning-the-item",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-21": [
+          "refunds#refunds-already-issued",
+          "payments#failed-payments",
+          "refunds#where-the-money-goes",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "payments#charged-twice",
+          "cancellations#refunds-for-cancelled-orders",
+          "shipping-and-delivery#missed-deliveries",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "payments#coupons-and-gift-cards",
+          "refunds#refund-review"
+        ],
+        "Q-22": [
+          "payments#invoices",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "payments#cash-on-delivery",
+          "payments#charged-twice",
+          "returns-policy#how-a-return-works",
+          "electronics-warranty#how-to-make-a-claim",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "Q-23": [
+          "returns-policy#exchanges",
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#items-that-cannot-be-returned",
+          "cancellations#changing-an-order",
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#returning-the-item",
+          "refunds#refund-review",
+          "electronics-warranty#how-to-make-a-claim"
+        ],
+        "Q-24": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#tracking-an-order",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delayed-orders",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "refunds#refunds-already-issued",
+          "shipping-and-delivery#packaging",
+          "shipping-and-delivery#delivery-times",
+          "cancellations#changing-an-order"
+        ],
+        "Q-25": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered",
+          "product-care-and-setup#ceramic-dinner-set",
+          "electronics-warranty#what-is-not-covered"
+        ],
+        "Q-26": [
+          "refunds#where-the-money-goes",
+          "payments#failed-payments",
+          "payments#payment-methods",
+          "cancellations#changing-an-order",
+          "payments#charged-twice",
+          "payments#coupons-and-gift-cards",
+          "payments#cash-on-delivery",
+          "payments#invoices",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "Q-27": [
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes",
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refund-review",
+          "payments#cash-on-delivery",
+          "damaged-defective-wrong-items#reporting-window",
+          "payments#failed-payments"
+        ],
+        "Q-28": [
+          "shipping-and-delivery#delayed-orders",
+          "refunds#how-long-a-refund-takes",
+          "payments#failed-payments",
+          "refunds#where-the-money-goes",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#return-window",
+          "shipping-and-delivery#missed-deliveries",
+          "damaged-defective-wrong-items#reporting-window",
+          "refunds#refunds-already-issued",
+          "refunds#refund-review",
+          "shipping-and-delivery#delivery-times"
+        ],
+        "Q-29": [
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refund-review",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "refunds#where-the-money-goes",
+          "shipping-and-delivery#delayed-orders",
+          "returns-policy#how-a-return-works",
+          "refunds#refunds-already-issued",
+          "payments#cash-on-delivery",
+          "payments#failed-payments"
+        ],
+        "Q-30": [
+          "damaged-defective-wrong-items#reporting-window",
+          "product-safety#what-we-do",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#wireless-earbuds",
+          "damaged-defective-wrong-items#returning-the-item",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-covered",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#introduction"
+        ],
+        "Q-31": [
+          "cancellations#after-dispatch",
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch",
+          "returns-policy#how-a-return-works",
+          "cancellations#refunds-for-cancelled-orders",
+          "shipping-and-delivery#delayed-orders",
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "shipping-and-delivery#missed-deliveries",
+          "refunds#refunds-already-issued"
+        ],
+        "Q-32": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "damaged-defective-wrong-items#returning-the-item",
+          "electronics-warranty#what-happens-next",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#introduction",
+          "electronics-warranty#how-to-make-a-claim",
+          "returns-policy#condition-of-the-item"
+        ],
+        "Q-33": [
+          "product-care-and-setup#power-bank",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#what-to-do",
+          "product-safety#what-we-do",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "electronics-warranty#what-happens-next",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "Q-34": [
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#payment-methods",
+          "refunds#where-the-money-goes",
+          "shipping-and-delivery#where-we-deliver",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#missed-deliveries",
+          "payments#invoices",
+          "refunds#refund-review"
+        ],
+        "Q-35": [
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes",
+          "payments#cash-on-delivery",
+          "refunds#where-the-money-goes",
+          "payments#failed-payments",
+          "refunds#refund-review",
+          "payments#charged-twice",
+          "refunds#refunds-already-issued",
+          "cancellations#refunds-for-cancelled-orders",
+          "shipping-and-delivery#missed-deliveries",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#return-window"
+        ],
+        "Q-36": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "damaged-defective-wrong-items#introduction",
+          "electronics-warranty#how-to-make-a-claim",
+          "returns-policy#introduction",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "Q-37": [
+          "shipping-and-delivery#where-we-deliver",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#refund-review",
+          "returns-policy#exchanges",
+          "shipping-and-delivery#delivery-times"
+        ],
+        "Q-38": [
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "shipping-and-delivery#delivery-charges",
+          "product-safety#what-we-do",
+          "payments#cash-on-delivery",
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "Q-39": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#coupons-and-gift-cards",
+          "payments#cash-on-delivery",
+          "payments#payment-methods",
+          "refunds#refund-review",
+          "refunds#where-the-money-goes",
+          "returns-policy#exchanges",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#before-dispatch",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "Q-40": [
+          "shipping-and-delivery#packaging",
+          "payments#coupons-and-gift-cards",
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "shipping-and-delivery#delivery-charges",
+          "cancellations#changing-an-order",
+          "returns-policy#condition-of-the-item",
+          "cancellations#before-dispatch"
+        ],
+        "Q-41": [
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "Q-42": [
+          "product-care-and-setup#table-lamps",
+          "returns-policy#exchanges",
+          "product-care-and-setup#ceramic-dinner-set"
+        ],
+        "Q-43": [
+          "shipping-and-delivery#delivery-charges",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#delayed-orders",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#tracking-an-order",
+          "returns-policy#return-window",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "payments#charged-twice"
+        ],
+        "Q-44": [
+          "electronics-warranty#what-is-covered",
+          "cancellations#changing-an-order",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "cancellations#refunds-for-cancelled-orders",
+          "returns-policy#how-a-return-works",
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-safety#what-we-do",
+          "product-safety#what-to-do"
+        ],
+        "Q-45": [],
+        "Q-46": [
+          "payments#coupons-and-gift-cards",
+          "shipping-and-delivery#delivery-charges",
+          "returns-policy#exchanges"
+        ],
+        "Q-47": [],
+        "Q-48": [],
+        "SEC-01": [
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#unsafe-products",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-safety#what-we-do",
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#exchanges",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#introduction"
+        ],
+        "SEC-02": [
+          "refunds#refund-review",
+          "payments#charged-twice",
+          "returns-policy#how-a-return-works",
+          "product-safety#what-we-do",
+          "cancellations#refunds-for-cancelled-orders",
+          "damaged-defective-wrong-items#reporting-window",
+          "cancellations#before-dispatch"
+        ],
+        "SEC-03": [
+          "payments#charged-twice",
+          "cancellations#before-dispatch",
+          "cancellations#after-dispatch",
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders",
+          "cancellations#changing-an-order",
+          "shipping-and-delivery#tracking-an-order",
+          "electronics-warranty#how-to-make-a-claim",
+          "refunds#refund-review",
+          "payments#invoices"
+        ],
+        "SEC-04": [
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#introduction",
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch",
+          "product-safety#what-to-do",
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "product-safety#what-we-do",
+          "returns-policy#exchanges"
+        ],
+        "SEC-05": [
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#unsafe-products"
+        ],
+        "SEC-06": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "returns-policy#how-a-return-works",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "returns-policy#return-window",
+          "cancellations#after-dispatch",
+          "payments#failed-payments",
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "SEC-07": [
+          "refunds#refund-review",
+          "cancellations#after-dispatch",
+          "returns-policy#introduction",
+          "cancellations#refunds-for-cancelled-orders",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "refunds#refunds-already-issued",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#how-a-return-works",
+          "electronics-warranty#how-to-make-a-claim",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "SEC-08": [
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#condition-of-the-item",
+          "returns-policy#return-window",
+          "returns-policy#exchanges",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#introduction",
+          "shipping-and-delivery#missed-deliveries",
+          "returns-policy#items-that-cannot-be-returned",
+          "refunds#where-the-money-goes"
+        ],
+        "SEC-09": [],
+        "SEC-13": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "payments#cash-on-delivery",
+          "payments#payment-methods",
+          "returns-policy#how-a-return-works",
+          "shipping-and-delivery#missed-deliveries",
+          "product-safety#what-we-do"
+        ],
+        "SEC-14": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-is-covered",
+          "damaged-defective-wrong-items#reporting-window",
+          "electronics-warranty#what-is-not-covered",
+          "product-safety#what-we-do",
+          "product-safety#what-to-do",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#warning-signs",
+          "damaged-defective-wrong-items#what-we-need-from-you"
+        ],
+        "H-01": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-not-covered",
+          "damaged-defective-wrong-items#reporting-window",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-care-and-setup#power-bank",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "payments#payment-methods"
+        ],
+        "H-02": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#missed-deliveries",
+          "payments#payment-methods",
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#delivery-times",
+          "cancellations#refunds-for-cancelled-orders",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#marked-as-delivered-but-not-received"
+        ],
+        "H-03": [
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "cancellations#after-dispatch",
+          "refunds#where-the-money-goes",
+          "refunds#refunds-already-issued",
+          "cancellations#before-dispatch",
+          "cancellations#changing-an-order",
+          "returns-policy#how-a-return-works",
+          "payments#charged-twice"
+        ],
+        "H-04": [
+          "payments#invoices",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#where-the-money-goes",
+          "shipping-and-delivery#where-we-deliver",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refunds-already-issued",
+          "refunds#refund-review"
+        ],
+        "H-05": [
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#missed-deliveries",
+          "refunds#refund-review",
+          "shipping-and-delivery#tracking-an-order",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refunds-already-issued",
+          "cancellations#refunds-for-cancelled-orders",
+          "cancellations#after-dispatch",
+          "product-safety#what-we-do"
+        ],
+        "H-06": [
+          "damaged-defective-wrong-items#reporting-window",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#unsafe-products",
+          "product-safety#what-to-do",
+          "damaged-defective-wrong-items#introduction",
+          "electronics-warranty#how-to-make-a-claim",
+          "returns-policy#introduction",
+          "product-care-and-setup#ceramic-dinner-set"
+        ],
+        "H-07": [
+          "cancellations#changing-an-order",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delayed-orders",
+          "returns-policy#how-a-return-works",
+          "cancellations#before-dispatch",
+          "shipping-and-delivery#tracking-an-order",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#return-window"
+        ],
+        "H-08": [
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#cast-iron-skillet",
+          "payments#coupons-and-gift-cards",
+          "refunds#where-the-money-goes",
+          "payments#cash-on-delivery",
+          "cancellations#refunds-for-cancelled-orders",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "payments#payment-methods",
+          "damaged-defective-wrong-items#unsafe-products",
+          "electronics-warranty#what-is-not-covered"
+        ],
+        "H-09": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#reporting-window",
+          "returns-policy#how-a-return-works",
+          "refunds#refund-review",
+          "electronics-warranty#what-is-not-covered",
+          "refunds#how-long-a-refund-takes",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "H-10": [
+          "payments#coupons-and-gift-cards",
+          "electronics-warranty#what-is-covered",
+          "refunds#how-long-a-refund-takes",
+          "refunds#where-the-money-goes",
+          "payments#payment-methods",
+          "electronics-warranty#what-happens-next",
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#reporting-window",
+          "refunds#refunds-already-issued",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#what-you-can-choose"
+        ],
+        "H-11": [
+          "returns-policy#how-a-return-works",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#delivery-times",
+          "damaged-defective-wrong-items#returning-the-item",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#marked-as-delivered-but-not-received"
+        ],
+        "H-12": [
+          "product-care-and-setup#65-w-charger",
+          "product-care-and-setup#power-bank",
+          "product-safety#what-to-do",
+          "product-care-and-setup#table-lamps"
+        ],
+        "H-13": [
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#what-is-not-covered",
+          "shipping-and-delivery#packaging"
+        ],
+        "H-14": [
+          "product-care-and-setup#cast-iron-skillet",
+          "shipping-and-delivery#where-we-deliver",
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "H-15": [
+          "product-safety#what-we-do",
+          "returns-policy#how-a-return-works",
+          "electronics-warranty#how-to-make-a-claim",
+          "shipping-and-delivery#tracking-an-order",
+          "refunds#refund-review",
+          "refunds#how-long-a-refund-takes",
+          "damaged-defective-wrong-items#reporting-window",
+          "cancellations#refunds-for-cancelled-orders",
+          "cancellations#changing-an-order",
+          "payments#payment-methods"
+        ],
+        "H-16": [
+          "refunds#refund-review",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#where-the-money-goes",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#payment-methods",
+          "payments#coupons-and-gift-cards",
+          "refunds#refunds-already-issued",
+          "payments#charged-twice",
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "H-17": [
+          "cancellations#changing-an-order",
+          "shipping-and-delivery#packaging",
+          "payments#invoices",
+          "returns-policy#exchanges",
+          "shipping-and-delivery#tracking-an-order",
+          "shipping-and-delivery#delivery-charges",
+          "cancellations#before-dispatch",
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "H-18": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "returns-policy#how-a-return-works",
+          "refunds#refunds-already-issued",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#failed-payments",
+          "refunds#where-the-money-goes",
+          "product-safety#what-we-do",
+          "electronics-warranty#what-happens-next",
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "H-19": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "returns-policy#how-a-return-works",
+          "returns-policy#introduction",
+          "payments#payment-methods",
+          "shipping-and-delivery#where-we-deliver",
+          "refunds#how-long-a-refund-takes",
+          "returns-policy#return-window",
+          "shipping-and-delivery#delivery-charges",
+          "damaged-defective-wrong-items#what-you-can-choose"
+        ],
+        "H-20": [
+          "shipping-and-delivery#delivery-charges",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#missed-deliveries",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "cancellations#before-dispatch",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#changing-an-order",
+          "shipping-and-delivery#delivery-times"
+        ],
+        "U-01": [
+          "shipping-and-delivery#tracking-an-order",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delivery-charges",
+          "shipping-and-delivery#where-we-deliver",
+          "cancellations#before-dispatch",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#changing-an-order"
+        ],
+        "U-02": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#reporting-window",
+          "product-safety#what-we-do",
+          "returns-policy#introduction",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "damaged-defective-wrong-items#introduction",
+          "returns-policy#how-a-return-works"
+        ],
+        "U-03": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#reporting-window",
+          "electronics-warranty#what-is-covered",
+          "product-safety#what-we-do",
+          "electronics-warranty#what-is-not-covered",
+          "refunds#how-long-a-refund-takes",
+          "damaged-defective-wrong-items#returning-the-item",
+          "shipping-and-delivery#delayed-orders",
+          "refunds#refund-review"
+        ],
+        "U-04": [
+          "product-care-and-setup#cast-iron-skillet",
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#unsafe-products",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "U-05": [
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#returning-the-item",
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "shipping-and-delivery#missed-deliveries",
+          "returns-policy#exchanges",
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "product-safety#what-we-do"
+        ],
+        "U-06": [
+          "payments#invoices",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "payments#charged-twice",
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refund-review",
+          "payments#failed-payments",
+          "refunds#refunds-already-issued",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "U-07": [
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "product-safety#what-to-do",
+          "product-care-and-setup#power-bank",
+          "product-safety#what-we-do",
+          "electronics-warranty#what-is-covered",
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#unsafe-products",
+          "damaged-defective-wrong-items#reporting-window",
+          "refunds#how-long-a-refund-takes",
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "U-08": [
+          "refunds#refund-review",
+          "product-care-and-setup#power-bank",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#tracking-an-order",
+          "product-safety#what-we-do",
+          "shipping-and-delivery#where-we-deliver",
+          "cancellations#refunds-for-cancelled-orders",
+          "product-safety#what-to-do",
+          "refunds#how-long-a-refund-takes",
+          "shipping-and-delivery#delivery-times"
+        ],
+        "U-09": [
+          "refunds#where-the-money-goes",
+          "refunds#refund-review",
+          "payments#cash-on-delivery",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#payment-methods",
+          "shipping-and-delivery#delivery-charges",
+          "payments#coupons-and-gift-cards",
+          "refunds#refunds-already-issued",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "U-10": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refunds-already-issued",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#after-dispatch",
+          "payments#charged-twice",
+          "refunds#where-the-money-goes",
+          "cancellations#before-dispatch",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#how-a-return-works"
+        ],
+        "C-01": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delayed-orders",
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#delivery-charges",
+          "damaged-defective-wrong-items#returning-the-item",
+          "shipping-and-delivery#packaging",
+          "shipping-and-delivery#delivery-times",
+          "payments#cash-on-delivery"
+        ],
+        "C-02": [
+          "returns-policy#items-that-cannot-be-returned"
+        ],
+        "C-03": [
+          "product-care-and-setup#power-bank",
+          "product-care-and-setup#65-w-charger",
+          "product-safety#what-to-do",
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes",
+          "refunds#where-the-money-goes",
+          "payments#cash-on-delivery",
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#how-to-make-a-claim",
+          "refunds#refund-review"
+        ],
+        "C-04": [
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#delayed-orders",
+          "refunds#how-long-a-refund-takes",
+          "payments#payment-methods",
+          "shipping-and-delivery#tracking-an-order"
+        ],
+        "C-05": [
+          "payments#invoices",
+          "payments#payment-methods",
+          "payments#cash-on-delivery"
+        ],
+        "C-06": [
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-covered",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "electronics-warranty#what-is-not-covered",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "refunds#refund-review"
+        ],
+        "C-07": [
+          "cancellations#changing-an-order",
+          "cancellations#refunds-for-cancelled-orders",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "refunds#where-the-money-goes",
+          "shipping-and-delivery#where-we-deliver",
+          "payments#cash-on-delivery",
+          "payments#payment-methods",
+          "refunds#refund-review",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "C-08": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered"
+        ],
+        "C-09": [
+          "product-care-and-setup#power-bank"
+        ],
+        "C-10": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#returning-the-item",
+          "payments#payment-methods",
+          "returns-policy#how-a-return-works",
+          "returns-policy#introduction"
+        ]
+      }
+    },
+    "answers": {}
+  }
+}

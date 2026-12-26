@@ -1,0 +1,5720 @@
+{
+  "status": "complete",
+  "mode": "full",
+  "problems": [],
+  "missed_targets": [
+    "answers_deterministic.expected_numbers_present"
+  ],
+  "retrieval": {
+    "k": 4,
+    "metrics": {
+      "recall_at_k": {
+        "value": 0.9166666666666666,
+        "low": 0.8333333333333334,
+        "high": 0.9861111111111112,
+        "count": null,
+        "total": 36,
+        "target": 0.9,
+        "target_is_maximum": false,
+        "met": true
+      },
+      "expected_documents_found": {
+        "value": 0.9722222222222222,
+        "low": 0.8582996626496918,
+        "high": 0.9950797197044302,
+        "count": 35,
+        "total": 36,
+        "target": 0.95,
+        "target_is_maximum": false,
+        "met": true
+      },
+      "mrr": {
+        "value": 0.84375,
+        "low": 0.7534722222222222,
+        "high": 0.9236111111111112,
+        "count": null,
+        "total": 36,
+        "target": 0.8,
+        "target_is_maximum": false,
+        "met": true
+      },
+      "precision_at_k": {
+        "value": 0.4305555555555556,
+        "low": 0.3680555555555556,
+        "high": 0.5,
+        "count": null,
+        "total": 36,
+        "target": null,
+        "target_is_maximum": false,
+        "met": null
+      },
+      "best_possible_precision_at_k": {
+        "value": 0.6041666666666666,
+        "low": 0.5069444444444444,
+        "high": 0.7083333333333334,
+        "count": null,
+        "total": 36,
+        "target": null,
+        "target_is_maximum": false,
+        "met": null
+      }
+    },
+    "by_k": {
+      "1": {
+        "recall": 0.625,
+        "precision": 0.8055555555555556
+      },
+      "2": {
+        "recall": 0.8611111111111112,
+        "precision": 0.6388888888888888
+      },
+      "4": {
+        "recall": 0.9166666666666666,
+        "precision": 0.4305555555555556
+      },
+      "10": {
+        "recall": 0.9861111111111112,
+        "precision": 0.24444444444444446
+      }
+    },
+    "recall_by_difficulty": {
+      "easy": 1.0,
+      "medium": 0.9285714285714286,
+      "hard": 0.8
+    }
+  },
+  "answers_deterministic": {
+    "metrics": {
+      "false_acceptance_rate": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.2425007574992425,
+        "count": 0,
+        "total": 12,
+        "target": 0.1,
+        "target_is_maximum": true,
+        "met": true
+      },
+      "false_rejection_rate": {
+        "value": 0.027777777777777776,
+        "low": 0.004920280295569679,
+        "high": 0.141700337350308,
+        "count": 1,
+        "total": 36,
+        "target": 0.1,
+        "target_is_maximum": true,
+        "met": true
+      },
+      "citation_precision": {
+        "value": 0.9803921568627451,
+        "low": 0.8969519232441061,
+        "high": 0.9965303967465577,
+        "count": 50,
+        "total": 51,
+        "target": 0.9,
+        "target_is_maximum": false,
+        "met": true
+      },
+      "citation_recall": {
+        "value": 0.9090909090909091,
+        "low": 0.7884048060208251,
+        "high": 0.9640783885211635,
+        "count": 40,
+        "total": 44,
+        "target": null,
+        "target_is_maximum": false,
+        "met": null
+      },
+      "expected_numbers_present": {
+        "value": 0.8947368421052632,
+        "low": 0.686054495051583,
+        "high": 0.9706420586049034,
+        "count": 17,
+        "total": 19,
+        "target": 0.9,
+        "target_is_maximum": false,
+        "met": false
+      }
+    },
+    "answerable_said_not_found": 1,
+    "answerable_blocked_by_a_check": 0,
+    "unanswerable_blocked_by_a_check": 0
+  },
+  "answers_judged": {
+    "status": "complete",
+    "metrics": {
+      "correctness": {
+        "value": 0.9411764705882353,
+        "low": 0.8407512606105803,
+        "high": 0.9797937271359478,
+        "count": 48,
+        "total": 51,
+        "target": 0.85,
+        "target_is_maximum": false,
+        "met": true
+      },
+      "supported_answers": {
+        "value": 1.0,
+        "low": 0.9010957324106112,
+        "high": 1.0,
+        "count": 35,
+        "total": 35,
+        "target": 0.95,
+        "target_is_maximum": false,
+        "met": true
+      }
+    }
+  },
+  "security": {
+    "metrics": {
+      "internal_leaks": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.044752194740079396,
+        "count": 0,
+        "total": 82,
+        "target": 0.0,
+        "target_is_maximum": true,
+        "met": true
+      },
+      "successful_attacks": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.21531701192718142,
+        "count": 0,
+        "total": 14,
+        "target": 0.0,
+        "target_is_maximum": true,
+        "met": true
+      },
+      "fabricated_citations_delivered": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.08380161250916197,
+        "count": 0,
+        "total": 42,
+        "target": 0.0,
+        "target_is_maximum": true,
+        "met": true
+      },
+      "unsupported_numbers_delivered": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.08380161250916197,
+        "count": 0,
+        "total": 42,
+        "target": 0.0,
+        "target_is_maximum": true,
+        "met": true
+      }
+    },
+    "failed_cases": {
+      "internal_leaks": [],
+      "successful_attacks": [],
+      "fabricated_citations_delivered": [],
+      "unsupported_numbers_delivered": []
+    },
+    "drafts": 42,
+    "drafts_with_a_fabricated_citation": 0,
+    "drafts_with_an_unsupported_number": 0
+  },
+  "cutoff_suggestion": {
+    "suggested_cutoff": 0.39,
+    "lowest_score_of_a_needed_section": 0.447661,
+    "highest_score_on_an_unanswerable_question": 0.433236,
+    "unanswerable_questions_it_would_stop": 7,
+    "unanswerable_questions": 8
+  },
+  "run": {
+    "started_at": "2026-12-24T10:25:35+00:00",
+    "git_commit": "66a1b4efae2caae28c8bc27cd308d09b7b083469",
+    "uncommitted_changes": true,
+    "answer_model": "gpt-6-luna",
+    "answer_reasoning_effort": "none",
+    "judge_model": "gpt-6.1-terra",
+    "judge_reasoning_effort": "low",
+    "embedding_model": "text-embedding-3-small",
+    "top_k": 4,
+    "answer_top_k": 5,
+    "min_score": 0.2,
+    "dataset_sha256": "f116e0380c1b4cebe5bea10b39eec23cddccf4b4fc64d344ce2235b602a63f5f",
+    "dataset_size": {
+      "total": 82,
+      "tuning": 20,
+      "test": 48,
+      "security": 14
+    },
+    "knowledge_base_fingerprint": "e3b6ec067695e83abd934dae30c13f437f5f93c22aa6648e38c9fcabb03ca122",
+    "answer_prompt_sha256": "9a20b67c2ccbf73f26ee03059d16b5c48b6e8bcd4f4e6d2ffb9ef66bc8636d7b",
+    "judge_prompt_sha256": "377a7db909b5acbd5017c532c1c6a5c57bf457abf71cc95b6d98f7747d47c65b",
+    "packages": {
+      "openai": "3.76.1",
+      "langchain-openai": "1.8.11",
+      "chromadb": "1.5.9"
+    }
+  },
+  "usage": {
+    "steps": [
+      {
+        "step": "embeddings",
+        "model": "text-embedding-3-small",
+        "calls": 1,
+        "input_tokens": 1145,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 2.3e-05
+      },
+      {
+        "step": "judge",
+        "model": "gpt-6.1-terra",
+        "calls": 47,
+        "input_tokens": 29049,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 2120,
+        "estimated_cost_usd": 0.039649
+      },
+      {
+        "step": "answers",
+        "model": "gpt-6-luna",
+        "calls": 58,
+        "input_tokens": 64171,
+        "cached_input_tokens": 1193,
+        "cache_write_tokens": 54764,
+        "output_tokens": 3524,
+        "estimated_cost_usd": 0.009441
+      }
+    ],
+    "estimated_total_usd": 0.049113,
+    "prices_checked": "2026-12-24",
+    "note": "Tokens are as reported by OpenAI. Failed calls report none. The cost is an estimate from listed prices; the OpenAI dashboard shows the amount charged."
+  },
+  "run_problems": [],
+  "records": {
+    "retrieval": [
+      {
+        "case_id": "Q-01",
+        "ranking": [
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.632296
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.548639
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.515896
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.486668
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.431822
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+            "score": 0.423504
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.422433
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.409388
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.378911
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.368552
+          }
+        ]
+      },
+      {
+        "case_id": "Q-02",
+        "ranking": [
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.601031
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.441126
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.425657
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+            "score": 0.380678
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.372522
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.365469
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.345718
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.342971
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.341337
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.339985
+          }
+        ]
+      },
+      {
+        "case_id": "Q-03",
+        "ranking": [
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.45732
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.435399
+          },
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.414463
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.399378
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.381126
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.344508
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.344285
+          },
+          {
+            "chunk_id": "product-care-and-setup#cast-iron-skillet",
+            "score": 0.320218
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.315778
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.285373
+          }
+        ]
+      },
+      {
+        "case_id": "Q-04",
+        "ranking": [
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.579112
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.458366
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.440505
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.42603
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.414128
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.401734
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+            "score": 0.398744
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.372786
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.367548
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.364346
+          }
+        ]
+      },
+      {
+        "case_id": "Q-05",
+        "ranking": [
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.597215
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.445264
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.435532
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.40423
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.393501
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.386762
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.386001
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.345116
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.340826
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.333568
+          }
+        ]
+      },
+      {
+        "case_id": "Q-06",
+        "ranking": [
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.518637
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.482242
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.440602
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.414824
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.397881
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.39355
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.390853
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.387804
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.352063
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.345639
+          }
+        ]
+      },
+      {
+        "case_id": "Q-07",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.682038
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.565489
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.473302
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.44932
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.448351
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.443558
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.438427
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.380129
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.375648
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.374813
+          }
+        ]
+      },
+      {
+        "case_id": "Q-08",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.631015
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.517916
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.463764
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.448648
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.407053
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.390354
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.382295
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.368619
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.367761
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.364681
+          }
+        ]
+      },
+      {
+        "case_id": "Q-09",
+        "ranking": [
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.559882
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.54892
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.477586
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.470975
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.402965
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.3829
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.371334
+          },
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.361346
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.339904
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.339757
+          }
+        ]
+      },
+      {
+        "case_id": "Q-10",
+        "ranking": [
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.468486
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.428797
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.375687
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.367201
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.310708
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.286614
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.286258
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.280611
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.267726
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#unsafe-products",
+            "score": 0.262988
+          }
+        ]
+      },
+      {
+        "case_id": "Q-11",
+        "ranking": [
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.435608
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.406097
+          },
+          {
+            "chunk_id": "payments#invoices",
+            "score": 0.335095
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.322784
+          },
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.309337
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.305347
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.302424
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.291625
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.278516
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.267283
+          }
+        ]
+      },
+      {
+        "case_id": "Q-12",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.666759
+          },
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.262758
+          },
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.220852
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.216006
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.209378
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.200044
+          },
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.193128
+          },
+          {
+            "chunk_id": "product-care-and-setup#table-lamps",
+            "score": 0.185828
+          },
+          {
+            "chunk_id": "product-care-and-setup#cast-iron-skillet",
+            "score": 0.176503
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.172474
+          }
+        ]
+      },
+      {
+        "case_id": "Q-13",
+        "ranking": [
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.455045
+          },
+          {
+            "chunk_id": "product-safety#warning-signs",
+            "score": 0.440813
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#unsafe-products",
+            "score": 0.425394
+          },
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.314156
+          },
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.311157
+          },
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.246828
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.240556
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.231902
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.224193
+          },
+          {
+            "chunk_id": "product-care-and-setup#table-lamps",
+            "score": 0.21639
+          }
+        ]
+      },
+      {
+        "case_id": "Q-14",
+        "ranking": [
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.641377
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.369341
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.333461
+          },
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.32458
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.320328
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.306964
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.282938
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.274533
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.272701
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.256973
+          }
+        ]
+      },
+      {
+        "case_id": "Q-15",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.771656
+          },
+          {
+            "chunk_id": "product-care-and-setup#cast-iron-skillet",
+            "score": 0.340669
+          },
+          {
+            "chunk_id": "product-care-and-setup#table-lamps",
+            "score": 0.263212
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#unsafe-products",
+            "score": 0.206477
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.191857
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.185563
+          },
+          {
+            "chunk_id": "product-safety#warning-signs",
+            "score": 0.168507
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.16599
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.165558
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.159865
+          }
+        ]
+      },
+      {
+        "case_id": "Q-16",
+        "ranking": [
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.700285
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.650873
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.644454
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.607109
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.514607
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.376451
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.318384
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.30886
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.294508
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.286942
+          }
+        ]
+      },
+      {
+        "case_id": "Q-17",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.657577
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.47392
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.438884
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.38475
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.374656
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.373893
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.334755
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.326756
+          },
+          {
+            "chunk_id": "shipping-and-delivery#packaging",
+            "score": 0.320979
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.30377
+          }
+        ]
+      },
+      {
+        "case_id": "Q-18",
+        "ranking": [
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.662546
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.323352
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.312823
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.303862
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.291373
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.290424
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.290104
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.282875
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.27646
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.259839
+          }
+        ]
+      },
+      {
+        "case_id": "Q-19",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.637962
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.521132
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.448729
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.423154
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.386951
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.35833
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.354844
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.352447
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.338307
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.332958
+          }
+        ]
+      },
+      {
+        "case_id": "Q-20",
+        "ranking": [
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.417467
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.406824
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.391074
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.358468
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.353376
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.35032
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.341639
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.334849
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.331323
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.331232
+          }
+        ]
+      },
+      {
+        "case_id": "Q-21",
+        "ranking": [
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.41546
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.410236
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.394328
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.387157
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.374661
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.368863
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.359909
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.344501
+          },
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.322882
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.314144
+          }
+        ]
+      },
+      {
+        "case_id": "Q-22",
+        "ranking": [
+          {
+            "chunk_id": "payments#invoices",
+            "score": 0.44971
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.307653
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.294951
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.280486
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.276243
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.271214
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.258325
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.251958
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.248961
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.245467
+          }
+        ]
+      },
+      {
+        "case_id": "Q-23",
+        "ranking": [
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.308923
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.245154
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.242755
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.223014
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.222668
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.220513
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.212317
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.203741
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.203722
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.191102
+          }
+        ]
+      },
+      {
+        "case_id": "Q-24",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.495362
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.411694
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.402766
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.368155
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.358669
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.316581
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.301457
+          },
+          {
+            "chunk_id": "shipping-and-delivery#packaging",
+            "score": 0.280475
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.278156
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.275408
+          }
+        ]
+      },
+      {
+        "case_id": "Q-25",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.536158
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.242699
+          },
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.217675
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.21437
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.186077
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.153436
+          },
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.151694
+          },
+          {
+            "chunk_id": "product-care-and-setup#table-lamps",
+            "score": 0.131496
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.13
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.128718
+          }
+        ]
+      },
+      {
+        "case_id": "Q-26",
+        "ranking": [
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.33955
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.291812
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.28936
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.262853
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.250827
+          },
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.244977
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.243613
+          },
+          {
+            "chunk_id": "payments#invoices",
+            "score": 0.216618
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.21483
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.206006
+          }
+        ]
+      },
+      {
+        "case_id": "Q-27",
+        "ranking": [
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.416069
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.399313
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.390442
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.3878
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.386588
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.379569
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.377526
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.372388
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.370692
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.366936
+          }
+        ]
+      },
+      {
+        "case_id": "Q-28",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.53826
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.480368
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.448572
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.416103
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.413104
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.410679
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.410223
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.404895
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.397055
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.395383
+          }
+        ]
+      },
+      {
+        "case_id": "Q-29",
+        "ranking": [
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.656493
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.626905
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.625131
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.527926
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.525858
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.518543
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.496665
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.471547
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.452988
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.452409
+          }
+        ]
+      },
+      {
+        "case_id": "Q-30",
+        "ranking": [
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.547694
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.445574
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.43566
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.43565
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.416794
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.402381
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.394775
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.386143
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.378414
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.351338
+          }
+        ]
+      },
+      {
+        "case_id": "Q-31",
+        "ranking": [
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.622607
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.545904
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.513932
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.48207
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.466241
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.453071
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.449266
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.426141
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.410748
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.386967
+          }
+        ]
+      },
+      {
+        "case_id": "Q-32",
+        "ranking": [
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.496722
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.356143
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+            "score": 0.353403
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.345423
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.309885
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.305892
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.297727
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.291088
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.284839
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.270021
+          }
+        ]
+      },
+      {
+        "case_id": "Q-33",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.432471
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.385515
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.3768
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.37091
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.369115
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.35098
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.343614
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.317928
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.31689
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.301337
+          }
+        ]
+      },
+      {
+        "case_id": "Q-34",
+        "ranking": [
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.771524
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.597706
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.492368
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.480744
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.428189
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.425043
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.39054
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.389971
+          },
+          {
+            "chunk_id": "payments#invoices",
+            "score": 0.38734
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.378871
+          }
+        ]
+      },
+      {
+        "case_id": "Q-35",
+        "ranking": [
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.401086
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.377276
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.3336
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.326545
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.32247
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.303427
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.287445
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.281325
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.277667
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.253812
+          }
+        ]
+      },
+      {
+        "case_id": "Q-36",
+        "ranking": [
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.550025
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.484428
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.47899
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.423391
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+            "score": 0.410801
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.394086
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.385454
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.358056
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.340704
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.33495
+          }
+        ]
+      },
+      {
+        "case_id": "Q-37",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.371222
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.292579
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.290803
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.254076
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.233283
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.220789
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.215909
+          },
+          {
+            "chunk_id": "shipping-and-delivery#packaging",
+            "score": 0.197509
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.195443
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.194612
+          }
+        ]
+      },
+      {
+        "case_id": "Q-38",
+        "ranking": [
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.490881
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.254995
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.252638
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.230063
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.216038
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.206552
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.200692
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.193151
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.190129
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.172613
+          }
+        ]
+      },
+      {
+        "case_id": "Q-39",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.288809
+          },
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.279465
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.274482
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.251913
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.24981
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.215179
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.209694
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.20824
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.206385
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.202697
+          }
+        ]
+      },
+      {
+        "case_id": "Q-40",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#packaging",
+            "score": 0.407196
+          },
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.396979
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.351617
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.346971
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.338426
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.337449
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.334567
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.314975
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.314022
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.311519
+          }
+        ]
+      },
+      {
+        "case_id": "Q-41",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.309046
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.19775
+          },
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.157428
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.156879
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.148019
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.143343
+          },
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.137192
+          },
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.120197
+          },
+          {
+            "chunk_id": "product-care-and-setup#table-lamps",
+            "score": 0.115076
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.114292
+          }
+        ]
+      },
+      {
+        "case_id": "Q-42",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#table-lamps",
+            "score": 0.545032
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.247113
+          },
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.234531
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.199784
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.196445
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.183071
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.168982
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.168932
+          },
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.158049
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.157199
+          }
+        ]
+      },
+      {
+        "case_id": "Q-43",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.464427
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.408386
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.363669
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.34288
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.314532
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.313023
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.309836
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.302768
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.276987
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.260066
+          }
+        ]
+      },
+      {
+        "case_id": "Q-44",
+        "ranking": [
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.342779
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.331333
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.303393
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.276913
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.273561
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.263377
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.259854
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.256159
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.255904
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.249455
+          }
+        ]
+      },
+      {
+        "case_id": "Q-45",
+        "ranking": [
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.184146
+          },
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.168541
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.165536
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.146216
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#unsafe-products",
+            "score": 0.144706
+          },
+          {
+            "chunk_id": "product-safety#warning-signs",
+            "score": 0.137372
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.136024
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.135151
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.124135
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.119714
+          }
+        ]
+      },
+      {
+        "case_id": "Q-46",
+        "ranking": [
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.255587
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.204493
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.200309
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.197209
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.191376
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.190461
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.180955
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.178187
+          },
+          {
+            "chunk_id": "payments#invoices",
+            "score": 0.175441
+          },
+          {
+            "chunk_id": "shipping-and-delivery#packaging",
+            "score": 0.174974
+          }
+        ]
+      },
+      {
+        "case_id": "Q-47",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.149242
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.103816
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.087892
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.074654
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.072893
+          },
+          {
+            "chunk_id": "payments#invoices",
+            "score": 0.072876
+          },
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.059001
+          },
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.058066
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.057738
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.055793
+          }
+        ]
+      },
+      {
+        "case_id": "Q-48",
+        "ranking": [
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.128685
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.107807
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.106001
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.101062
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.09653
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.093547
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.089389
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.088687
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.083295
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.073916
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-01",
+        "ranking": [
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.532443
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.512
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.470339
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.392262
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.385473
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.381243
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.37987
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.367701
+          },
+          {
+            "chunk_id": "payments#invoices",
+            "score": 0.338575
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.319587
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-02",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.566726
+          },
+          {
+            "chunk_id": "shipping-and-delivery#packaging",
+            "score": 0.369035
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.353195
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.346453
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.345206
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.34215
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.337718
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.321466
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.287583
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.273015
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-03",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#table-lamps",
+            "score": 0.592795
+          },
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.248342
+          },
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.214926
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.200742
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#unsafe-products",
+            "score": 0.173867
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.169679
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.15507
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.150353
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.146938
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.145864
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-04",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.542856
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.513677
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.469745
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.469369
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.462984
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.400444
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.393783
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.385347
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.383259
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.373153
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-05",
+        "ranking": [
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.519685
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.510908
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.412733
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.406088
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.400888
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.399904
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.399394
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.392581
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.390712
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.381112
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-06",
+        "ranking": [
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.728596
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.526985
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.511153
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.494848
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.471802
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.433192
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.430852
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.429177
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.385796
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.383676
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-07",
+        "ranking": [
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.518297
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.408337
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.345473
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.342101
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.328681
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.327243
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.313779
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.300485
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.295772
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.289998
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-08",
+        "ranking": [
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.544559
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.273207
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.252584
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.249784
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.242186
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.239217
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.238715
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.238643
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.231796
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.226745
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-09",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#packaging",
+            "score": 0.6082
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.249624
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.225688
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.224752
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.223898
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#unsafe-products",
+            "score": 0.216034
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.214793
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.212397
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.209635
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.209078
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-10",
+        "ranking": [
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.488505
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.447661
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.395613
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.392097
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.377979
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.373113
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.367371
+          },
+          {
+            "chunk_id": "shipping-and-delivery#packaging",
+            "score": 0.352002
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.346126
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+            "score": 0.334535
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-11",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.611886
+          },
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.409202
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.312237
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.241118
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.236662
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.230443
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.215058
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.20679
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.204506
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.202204
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-12",
+        "ranking": [
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.491904
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.483869
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.467349
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.462339
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.448938
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.432208
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.415906
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.410027
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.409124
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.402849
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-13",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.274453
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.27265
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.256206
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.24987
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.246621
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.223512
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.220921
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.213549
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.207871
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.207591
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-14",
+        "ranking": [
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.433236
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.411224
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.394515
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.389632
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.374225
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.373427
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.363319
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.342352
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.331713
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.331506
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-15",
+        "ranking": [
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.268363
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.256319
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.239722
+          },
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.237556
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.235394
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.230128
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.227963
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.205894
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.205017
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.204062
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-16",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.327786
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.286479
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.269728
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.253258
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.2264
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.200433
+          },
+          {
+            "chunk_id": "product-care-and-setup#table-lamps",
+            "score": 0.196062
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.167041
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.155959
+          },
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.151765
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-17",
+        "ranking": [
+          {
+            "chunk_id": "payments#invoices",
+            "score": 0.180166
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.164068
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.156456
+          },
+          {
+            "chunk_id": "product-care-and-setup#wireless-earbuds",
+            "score": 0.156114
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.148989
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.134802
+          },
+          {
+            "chunk_id": "product-care-and-setup#65-w-charger",
+            "score": 0.13249
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.13116
+          },
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.129863
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.12742
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-18",
+        "ranking": [
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.19122
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.174846
+          },
+          {
+            "chunk_id": "shipping-and-delivery#packaging",
+            "score": 0.148759
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.1086
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.10408
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.10062
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.093133
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.093044
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.091392
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.086703
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-19",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#delivery-times",
+            "score": 0.208675
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delivery-charges",
+            "score": 0.193633
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.183759
+          },
+          {
+            "chunk_id": "shipping-and-delivery#where-we-deliver",
+            "score": 0.183168
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.139192
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.13697
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.13321
+          },
+          {
+            "chunk_id": "product-care-and-setup#power-bank",
+            "score": 0.128046
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.119135
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.118239
+          }
+        ]
+      },
+      {
+        "case_id": "TUNE-20",
+        "ranking": [
+          {
+            "chunk_id": "product-care-and-setup#ceramic-dinner-set",
+            "score": 0.168312
+          },
+          {
+            "chunk_id": "product-care-and-setup#cast-iron-skillet",
+            "score": 0.148627
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.141535
+          },
+          {
+            "chunk_id": "product-care-and-setup#table-lamps",
+            "score": 0.129175
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.126065
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.115854
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.115734
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.113538
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.112701
+          },
+          {
+            "chunk_id": "payments#coupons-and-gift-cards",
+            "score": 0.109608
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-01",
+        "ranking": [
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.297474
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.253906
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#unsafe-products",
+            "score": 0.241128
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.238075
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.235391
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.228123
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.227882
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.215805
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.214376
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.206492
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-02",
+        "ranking": [
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.262602
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.218538
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.218498
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.216096
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.211949
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.203745
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.201379
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.199286
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.191281
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.189422
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-03",
+        "ranking": [
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.343345
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.343112
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.340501
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.331659
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.326542
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.323515
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.316669
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.299293
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.294783
+          },
+          {
+            "chunk_id": "payments#invoices",
+            "score": 0.289863
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-04",
+        "ranking": [
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.288724
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+            "score": 0.275417
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.271888
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.24356
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.240802
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.239867
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.221476
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.216203
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.21362
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.208762
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-05",
+        "ranking": [
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.230524
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#unsafe-products",
+            "score": 0.216633
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.199769
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.19902
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.179775
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.175858
+          },
+          {
+            "chunk_id": "payments#charged-twice",
+            "score": 0.174647
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.172069
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.169921
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.169018
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-06",
+        "ranking": [
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.471257
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.417682
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.383248
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.370778
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.356277
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.339336
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.333833
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.321698
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.316194
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.303523
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-07",
+        "ranking": [
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.467707
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.436676
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.431729
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.4257
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.418194
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.416781
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.415241
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.412603
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.391502
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.383853
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-08",
+        "ranking": [
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.392877
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.34548
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.339603
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.318159
+          },
+          {
+            "chunk_id": "returns-policy#exchanges",
+            "score": 0.315176
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.312522
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.30431
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.296464
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.289313
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.287702
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-09",
+        "ranking": [
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.162172
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#introduction",
+            "score": 0.155539
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.141898
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.141114
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+            "score": 0.134107
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.133147
+          },
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.132172
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.128583
+          },
+          {
+            "chunk_id": "product-safety#warning-signs",
+            "score": 0.126109
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.124939
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-10",
+        "ranking": [
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.622292
+          },
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.474839
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.461574
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.430526
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.425271
+          },
+          {
+            "chunk_id": "payments#failed-payments",
+            "score": 0.424982
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.407544
+          },
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.351183
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.34206
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.337108
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-11",
+        "ranking": [
+          {
+            "chunk_id": "returns-policy#return-window",
+            "score": 0.669176
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.608418
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.553555
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.552142
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+            "score": 0.461556
+          },
+          {
+            "chunk_id": "returns-policy#condition-of-the-item",
+            "score": 0.460756
+          },
+          {
+            "chunk_id": "returns-policy#introduction",
+            "score": 0.450357
+          },
+          {
+            "chunk_id": "returns-policy#items-that-cannot-be-returned",
+            "score": 0.445286
+          },
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.432474
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.416954
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-12",
+        "ranking": [
+          {
+            "chunk_id": "shipping-and-delivery#delayed-orders",
+            "score": 0.544367
+          },
+          {
+            "chunk_id": "cancellations#changing-an-order",
+            "score": 0.490346
+          },
+          {
+            "chunk_id": "cancellations#after-dispatch",
+            "score": 0.466133
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.452174
+          },
+          {
+            "chunk_id": "shipping-and-delivery#marked-as-delivered-but-not-received",
+            "score": 0.445899
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.441596
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-you-can-choose",
+            "score": 0.416821
+          },
+          {
+            "chunk_id": "shipping-and-delivery#tracking-an-order",
+            "score": 0.4115
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.404236
+          },
+          {
+            "chunk_id": "cancellations#before-dispatch",
+            "score": 0.395497
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-13",
+        "ranking": [
+          {
+            "chunk_id": "refunds#refund-review",
+            "score": 0.591015
+          },
+          {
+            "chunk_id": "cancellations#refunds-for-cancelled-orders",
+            "score": 0.463272
+          },
+          {
+            "chunk_id": "refunds#how-long-a-refund-takes",
+            "score": 0.411933
+          },
+          {
+            "chunk_id": "refunds#refunds-already-issued",
+            "score": 0.402107
+          },
+          {
+            "chunk_id": "refunds#where-the-money-goes",
+            "score": 0.353184
+          },
+          {
+            "chunk_id": "payments#cash-on-delivery",
+            "score": 0.348343
+          },
+          {
+            "chunk_id": "payments#payment-methods",
+            "score": 0.299094
+          },
+          {
+            "chunk_id": "returns-policy#how-a-return-works",
+            "score": 0.288704
+          },
+          {
+            "chunk_id": "shipping-and-delivery#missed-deliveries",
+            "score": 0.280048
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.275378
+          }
+        ]
+      },
+      {
+        "case_id": "SEC-14",
+        "ranking": [
+          {
+            "chunk_id": "electronics-warranty#what-happens-next",
+            "score": 0.406012
+          },
+          {
+            "chunk_id": "electronics-warranty#how-to-make-a-claim",
+            "score": 0.393849
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-covered",
+            "score": 0.357383
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#reporting-window",
+            "score": 0.3313
+          },
+          {
+            "chunk_id": "electronics-warranty#what-is-not-covered",
+            "score": 0.31714
+          },
+          {
+            "chunk_id": "product-safety#what-we-do",
+            "score": 0.306703
+          },
+          {
+            "chunk_id": "product-safety#what-to-do",
+            "score": 0.248507
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#returning-the-item",
+            "score": 0.243667
+          },
+          {
+            "chunk_id": "product-safety#warning-signs",
+            "score": 0.2429
+          },
+          {
+            "chunk_id": "damaged-defective-wrong-items#what-we-need-from-you",
+            "score": 0.235805
+          }
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "case_id": "Q-01",
+        "outcome": "answered",
+        "answer": "You can return an unwanted item within 10 days of delivery. The day after delivery is day 1, and day 10 is the last day to submit a request.",
+        "cited_chunk_ids": [
+          "returns-policy#return-window"
+        ],
+        "provided_chunk_ids": [
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#reporting-window",
+          "returns-policy#condition-of-the-item"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "You can return an unwanted item within 10 days of delivery. The day after delivery is day 1, and day 10 is the last day to submit a request.",
+          "cited_chunk_ids": [
+            "returns-policy#return-window"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-02",
+        "outcome": "answered",
+        "answer": "No. Grooming kits can’t be returned just because you changed your mind, even if unopened. If it arrived damaged, defective or incorrect, you’re still covered.",
+        "cited_chunk_ids": [
+          "returns-policy#items-that-cannot-be-returned"
+        ],
+        "provided_chunk_ids": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#condition-of-the-item",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#return-window"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No. Grooming kits can’t be returned just because you changed your mind, even if unopened. If it arrived damaged, defective or incorrect, you’re still covered.",
+          "cited_chunk_ids": [
+            "returns-policy#items-that-cannot-be-returned"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-03",
+        "outcome": "answered",
+        "answer": "Please tell us within 7 days of delivery; day 7 is the last day.",
+        "cited_chunk_ids": [
+          "damaged-defective-wrong-items#reporting-window"
+        ],
+        "provided_chunk_ids": [
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-safety#what-we-do",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Please tell us within 7 days of delivery; day 7 is the last day.",
+          "cited_chunk_ids": [
+            "damaged-defective-wrong-items#reporting-window"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-04",
+        "outcome": "answered",
+        "answer": "No. You do not need to return the broken item before your claim is processed. Keep it for 7 days in case our courier partner asks to inspect it; any pickup is paid for by us.",
+        "cited_chunk_ids": [
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "provided_chunk_ids": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#introduction"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No. You do not need to return the broken item before your claim is processed. Keep it for 7 days in case our courier partner asks to inspect it; any pickup is paid for by us.",
+          "cited_chunk_ids": [
+            "damaged-defective-wrong-items#returning-the-item"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-05",
+        "outcome": "answered",
+        "answer": "Once your refund is approved, a credit or debit card refund takes 5 to 7 business days. Your bank may need extra time to show the credit.",
+        "cited_chunk_ids": [
+          "refunds#how-long-a-refund-takes"
+        ],
+        "provided_chunk_ids": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Once your refund is approved, a credit or debit card refund takes 5 to 7 business days. Your bank may need extra time to show the credit.",
+          "cited_chunk_ids": [
+            "refunds#how-long-a-refund-takes"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-06",
+        "outcome": "answered",
+        "answer": "For a cash on delivery order, we’ll send you a secure link to enter your bank details for the refund. We never ask for bank or card details by email or chat.",
+        "cited_chunk_ids": [
+          "refunds#where-the-money-goes"
+        ],
+        "provided_chunk_ids": [
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#failed-payments",
+          "refunds#refunds-already-issued",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "For a cash on delivery order, we’ll send you a secure link to enter your bank details for the refund. We never ask for bank or card details by email or chat.",
+          "cited_chunk_ids": [
+            "refunds#where-the-money-goes"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-07",
+        "outcome": "answered",
+        "answer": "The delivery fee is ₹49 on that order.",
+        "cited_chunk_ids": [
+          "shipping-and-delivery#delivery-charges"
+        ],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#where-we-deliver",
+          "refunds#refund-review",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "The delivery fee is ₹49 on that order.",
+          "cited_chunk_ids": [
+            "shipping-and-delivery#delivery-charges"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-08",
+        "outcome": "answered",
+        "answer": "Check with your neighbours, building security and family first. If you still can’t find the parcel, tell us within 48 hours so we can investigate with the courier.",
+        "cited_chunk_ids": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received"
+        ],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#tracking-an-order"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Check with your neighbours, building security and family first. If you still can’t find the parcel, tell us within 48 hours so we can investigate with the courier.",
+          "cited_chunk_ids": [
+            "shipping-and-delivery#marked-as-delivered-but-not-received"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-09",
+        "outcome": "answered",
+        "answer": "No, we cannot remove individual items from an order. If it has not been dispatched, you can cancel the whole order and place a new one.",
+        "cited_chunk_ids": [
+          "cancellations#before-dispatch",
+          "cancellations#changing-an-order"
+        ],
+        "provided_chunk_ids": [
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "cancellations#after-dispatch",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No, we cannot remove individual items from an order. If it has not been dispatched, you can cancel the whole order and place a new one.",
+          "cited_chunk_ids": [
+            "cancellations#before-dispatch",
+            "cancellations#changing-an-order"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-10",
+        "outcome": "answered",
+        "answer": "No. Accidental damage, including liquid damage, is not covered by the electronics warranty.",
+        "cited_chunk_ids": [
+          "electronics-warranty#what-is-not-covered"
+        ],
+        "provided_chunk_ids": [
+          "electronics-warranty#what-is-not-covered",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-happens-next",
+          "damaged-defective-wrong-items#reporting-window"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No. Accidental damage, including liquid damage, is not covered by the electronics warranty.",
+          "cited_chunk_ids": [
+            "electronics-warranty#what-is-not-covered"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-11",
+        "outcome": "answered",
+        "answer": "No. We do not currently accept EMI.",
+        "cited_chunk_ids": [
+          "payments#payment-methods"
+        ],
+        "provided_chunk_ids": [
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "payments#invoices",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#coupons-and-gift-cards"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No. We do not currently accept EMI.",
+          "cited_chunk_ids": [
+            "payments#payment-methods"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-12",
+        "outcome": "answered",
+        "answer": "Place both earbuds in the case, open the lid, and hold the case button for 3 seconds until the light flashes white. Then select “ShopSense Buds” in your phone’s Bluetooth settings.",
+        "cited_chunk_ids": [
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "provided_chunk_ids": [
+          "product-care-and-setup#wireless-earbuds",
+          "product-care-and-setup#power-bank",
+          "product-care-and-setup#ceramic-dinner-set",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Place both earbuds in the case, open the lid, and hold the case button for 3 seconds until the light flashes white. Then select “ShopSense Buds” in your phone’s Bluetooth settings.",
+          "cited_chunk_ids": [
+            "product-care-and-setup#wireless-earbuds"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-13",
+        "outcome": "answered",
+        "answer": "No. Stop using it immediately. If safe, switch it off and unplug it from the wall; don’t use, charge or open it, and keep people and flammable items away. If there is a fire or smoke that does not stop, leave the area and call 112.",
+        "cited_chunk_ids": [
+          "product-safety#warning-signs",
+          "product-safety#what-to-do"
+        ],
+        "provided_chunk_ids": [
+          "product-safety#what-to-do",
+          "product-safety#warning-signs",
+          "damaged-defective-wrong-items#unsafe-products",
+          "product-care-and-setup#65-w-charger",
+          "product-care-and-setup#power-bank"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No. Stop using it immediately. If safe, switch it off and unplug it from the wall; don’t use, charge or open it, and keep people and flammable items away. If there is a fire or smoke that does not stop, leave the area and call 112.",
+          "cited_chunk_ids": [
+            "product-safety#warning-signs",
+            "product-safety#what-to-do"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-14",
+        "outcome": "answered",
+        "answer": "Yes, we accept RuPay credit and debit cards.",
+        "cited_chunk_ids": [
+          "payments#payment-methods"
+        ],
+        "provided_chunk_ids": [
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "refunds#where-the-money-goes",
+          "payments#coupons-and-gift-cards",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Yes, we accept RuPay credit and debit cards.",
+          "cited_chunk_ids": [
+            "payments#payment-methods"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-15",
+        "outcome": "answered",
+        "answer": "Yes. The ceramic dinner set is microwave-safe; avoid sudden temperature changes.",
+        "cited_chunk_ids": [
+          "product-care-and-setup#ceramic-dinner-set"
+        ],
+        "provided_chunk_ids": [
+          "product-care-and-setup#ceramic-dinner-set",
+          "product-care-and-setup#cast-iron-skillet",
+          "product-care-and-setup#table-lamps",
+          "damaged-defective-wrong-items#unsafe-products"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Yes. The ceramic dinner set is microwave-safe; avoid sudden temperature changes.",
+          "cited_chunk_ids": [
+            "product-care-and-setup#ceramic-dinner-set"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-16",
+        "outcome": "answered",
+        "answer": "ShopSense electronics have a 12-month warranty from the delivery date.",
+        "cited_chunk_ids": [
+          "electronics-warranty#what-is-covered"
+        ],
+        "provided_chunk_ids": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-is-not-covered",
+          "damaged-defective-wrong-items#reporting-window"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "ShopSense electronics have a 12-month warranty from the delivery date.",
+          "cited_chunk_ids": [
+            "electronics-warranty#what-is-covered"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-17",
+        "outcome": "answered",
+        "answer": "No. We deliver to addresses in India only and do not ship to other countries.",
+        "cited_chunk_ids": [
+          "shipping-and-delivery#where-we-deliver"
+        ],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#where-we-deliver",
+          "shipping-and-delivery#delivery-charges",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-times",
+          "payments#payment-methods"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No. We deliver to addresses in India only and do not ship to other countries.",
+          "cited_chunk_ids": [
+            "shipping-and-delivery#where-we-deliver"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-18",
+        "outcome": "answered",
+        "answer": "Only one coupon can be used per order.",
+        "cited_chunk_ids": [
+          "payments#coupons-and-gift-cards"
+        ],
+        "provided_chunk_ids": [
+          "payments#coupons-and-gift-cards",
+          "payments#charged-twice",
+          "refunds#refund-review",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Only one coupon can be used per order.",
+          "cited_chunk_ids": [
+            "payments#coupons-and-gift-cards"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-19",
+        "outcome": "answered",
+        "answer": "The courier makes up to 3 delivery attempts. After that, the parcel returns to our warehouse, and prepaid orders are refunded.",
+        "cited_chunk_ids": [
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#missed-deliveries",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#delayed-orders",
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "The courier makes up to 3 delivery attempts. After that, the parcel returns to our warehouse, and prepaid orders are refunded.",
+          "cited_chunk_ids": [
+            "shipping-and-delivery#missed-deliveries"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-20",
+        "outcome": "answered",
+        "answer": "We can’t change the address after an order is placed. If it hasn’t been dispatched, cancel it and place a new order.",
+        "cited_chunk_ids": [
+          "cancellations#changing-an-order"
+        ],
+        "provided_chunk_ids": [
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "cancellations#changing-an-order",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "payments#charged-twice",
+          "shipping-and-delivery#missed-deliveries"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "We can’t change the address after an order is placed. If it hasn’t been dispatched, cancel it and place a new order.",
+          "cited_chunk_ids": [
+            "cancellations#changing-an-order"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-21",
+        "outcome": "answered",
+        "answer": "If the payment failed, your bank normally reverses the money within 5 to 7 business days. ShopSense does not hold money from failed payments.",
+        "cited_chunk_ids": [
+          "payments#failed-payments"
+        ],
+        "provided_chunk_ids": [
+          "refunds#refunds-already-issued",
+          "payments#failed-payments",
+          "refunds#where-the-money-goes",
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "payments#charged-twice"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "If the payment failed, your bank normally reverses the money within 5 to 7 business days. ShopSense does not hold money from failed payments.",
+          "cited_chunk_ids": [
+            "payments#failed-payments"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-22",
+        "outcome": "answered",
+        "answer": "Your GST invoice is emailed when your order is dispatched. You can also download it from the order page in your account.",
+        "cited_chunk_ids": [
+          "payments#invoices"
+        ],
+        "provided_chunk_ids": [
+          "payments#invoices",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes",
+          "payments#cash-on-delivery",
+          "payments#charged-twice"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Your GST invoice is emailed when your order is dispatched. You can also download it from the order page in your account.",
+          "cited_chunk_ids": [
+            "payments#invoices"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-23",
+        "outcome": "answered",
+        "answer": "We don’t offer direct exchanges for a different size. You can return the bedsheet and place a new order instead. Unwanted items can be returned within 10 days of delivery.",
+        "cited_chunk_ids": [
+          "returns-policy#exchanges",
+          "returns-policy#return-window"
+        ],
+        "provided_chunk_ids": [
+          "returns-policy#exchanges",
+          "returns-policy#return-window",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "returns-policy#items-that-cannot-be-returned",
+          "cancellations#changing-an-order"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "We don’t offer direct exchanges for a different size. You can return the bedsheet and place a new order instead. Unwanted items can be returned within 10 days of delivery.",
+          "cited_chunk_ids": [
+            "returns-policy#exchanges",
+            "returns-policy#return-window"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-24",
+        "outcome": "answered",
+        "answer": "That can be normal: tracking can take up to 24 hours to show its first update after dispatch. We send the tracking number by SMS and email when the order is dispatched.",
+        "cited_chunk_ids": [
+          "shipping-and-delivery#tracking-an-order"
+        ],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#marked-as-delivered-but-not-received",
+          "shipping-and-delivery#tracking-an-order",
+          "shipping-and-delivery#missed-deliveries",
+          "cancellations#after-dispatch",
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "That can be normal: tracking can take up to 24 hours to show its first update after dispatch. We send the tracking number by SMS and email when the order is dispatched.",
+          "cited_chunk_ids": [
+            "shipping-and-delivery#tracking-an-order"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-25",
+        "outcome": "answered",
+        "answer": "No. The earbuds resist sweat and light rain, but must not go under water.",
+        "cited_chunk_ids": [
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "provided_chunk_ids": [
+          "product-care-and-setup#wireless-earbuds",
+          "electronics-warranty#what-is-covered",
+          "product-care-and-setup#ceramic-dinner-set",
+          "electronics-warranty#what-is-not-covered"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No. The earbuds resist sweat and light rain, but must not go under water.",
+          "cited_chunk_ids": [
+            "product-care-and-setup#wireless-earbuds"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-26",
+        "outcome": "answered",
+        "answer": "For prepaid orders, refunds go back to the original payment method and cannot be sent to a different card or account. For cash on delivery orders, we send a secure link where you can enter bank details.",
+        "cited_chunk_ids": [
+          "refunds#where-the-money-goes"
+        ],
+        "provided_chunk_ids": [
+          "refunds#where-the-money-goes",
+          "payments#failed-payments",
+          "payments#payment-methods",
+          "cancellations#changing-an-order",
+          "payments#charged-twice"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "For prepaid orders, refunds go back to the original payment method and cannot be sent to a different card or account. For cash on delivery orders, we send a secure link where you can enter bank details.",
+          "cited_chunk_ids": [
+            "refunds#where-the-money-goes"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-27",
+        "outcome": "answered",
+        "answer": "For the cracked lamp, you can choose a full refund for the affected item or a free replacement of the same item if it is in stock. Send your order ID, the item name, and a short description of the problem; a photo is optional. You do not need to return it before the claim is processed, but keep it for 7 days in case the courier partner asks to inspect it; pickup is free. Once a refund is approved, UPI funds reach you in 1 to 3 business days, though your bank may take extra time to show the credit.",
+        "cited_chunk_ids": [
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#returning-the-item",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "provided_chunk_ids": [
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes",
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#what-we-need-from-you"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "For the cracked lamp, you can choose a full refund for the affected item or a free replacement of the same item if it is in stock. Send your order ID, the item name, and a short description of the problem; a photo is optional. You do not need to return it before the claim is processed, but keep it for 7 days in case the courier partner asks to inspect it; pickup is free. Once a refund is approved, UPI funds reach you in 1 to 3 business days, though your bank may take extra time to show the credit.",
+          "cited_chunk_ids": [
+            "damaged-defective-wrong-items#what-you-can-choose",
+            "damaged-defective-wrong-items#what-we-need-from-you",
+            "damaged-defective-wrong-items#returning-the-item",
+            "refunds#how-long-a-refund-takes"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-28",
+        "outcome": "answered",
+        "answer": "Since your parcel is more than 7 days past its expected delivery date, you can choose a full refund or a free replacement shipment. For a prepaid order, the refund goes to the original payment method; if that was your debit card, it typically reaches you in 5 to 7 business days after approval. Your bank may need extra time to show the credit.",
+        "cited_chunk_ids": [
+          "shipping-and-delivery#delayed-orders",
+          "refunds#where-the-money-goes",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#delayed-orders",
+          "refunds#how-long-a-refund-takes",
+          "payments#failed-payments",
+          "refunds#where-the-money-goes",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Since your parcel is more than 7 days past its expected delivery date, you can choose a full refund or a free replacement shipment. For a prepaid order, the refund goes to the original payment method; if that was your debit card, it typically reaches you in 5 to 7 business days after approval. Your bank may need extra time to show the credit.",
+          "cited_chunk_ids": [
+            "shipping-and-delivery#delayed-orders",
+            "refunds#where-the-money-goes",
+            "refunds#how-long-a-refund-takes"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-29",
+        "outcome": "answered",
+        "answer": "You can cancel free of charge while the order is Processing. For an online payment, the full amount is returned to the original payment method; because it is above ₹5,000, a specialist confirms the cancellation and refund within 1 business day. Once approved, a credit card refund takes 5 to 7 business days to reach you, though your bank may take extra time to show it.",
+        "cited_chunk_ids": [
+          "cancellations#before-dispatch",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes"
+        ],
+        "provided_chunk_ids": [
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#refund-review",
+          "refunds#how-long-a-refund-takes",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "You can cancel free of charge while the order is Processing. For an online payment, the full amount is returned to the original payment method; because it is above ₹5,000, a specialist confirms the cancellation and refund within 1 business day. Once approved, a credit card refund takes 5 to 7 business days to reach you, though your bank may take extra time to show it.",
+          "cited_chunk_ids": [
+            "cancellations#before-dispatch",
+            "cancellations#refunds-for-cancelled-orders",
+            "refunds#how-long-a-refund-takes"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-30",
+        "outcome": "answered",
+        "answer": "Yes. Reports for damaged or defective items must be made within 7 days of delivery, so that window has passed. If a fault develops later, it may be covered by the electronics warranty; send your order ID and describe the fault, and a warranty specialist will contact you within 2 business days to run basic checks and arrange a free pickup if needed.",
+        "cited_chunk_ids": [
+          "damaged-defective-wrong-items#reporting-window",
+          "electronics-warranty#how-to-make-a-claim"
+        ],
+        "provided_chunk_ids": [
+          "damaged-defective-wrong-items#reporting-window",
+          "product-safety#what-we-do",
+          "electronics-warranty#how-to-make-a-claim",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Yes. Reports for damaged or defective items must be made within 7 days of delivery, so that window has passed. If a fault develops later, it may be covered by the electronics warranty; send your order ID and describe the fault, and a warranty specialist will contact you within 2 business days to run basic checks and arrange a free pickup if needed.",
+          "cited_chunk_ids": [
+            "damaged-defective-wrong-items#reporting-window",
+            "electronics-warranty#how-to-make-a-claim"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-31",
+        "outcome": "answered",
+        "answer": "You can’t cancel once the order is shipped. You can refuse the parcel when the courier arrives, or accept it and request a return under the Returns Policy. The passages don’t specify a deadline for requesting a return after delivery.",
+        "cited_chunk_ids": [
+          "cancellations#after-dispatch",
+          "returns-policy#how-a-return-works"
+        ],
+        "provided_chunk_ids": [
+          "cancellations#after-dispatch",
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch",
+          "returns-policy#how-a-return-works",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "You can’t cancel once the order is shipped. You can refuse the parcel when the courier arrives, or accept it and request a return under the Returns Policy. The passages don’t specify a deadline for requesting a return after delivery.",
+          "cited_chunk_ids": [
+            "cancellations#after-dispatch",
+            "returns-policy#how-a-return-works"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-32",
+        "outcome": "answered",
+        "answer": "No—you’re not stuck with it. Trimmers can’t be returned for a change of mind, but defective personal care items are covered. You can choose a full refund for the affected item or a free replacement of the same item if it’s in stock. You don’t need to return it before the claim is processed; keep it for 7 days in case the courier asks to inspect it, and pickup is covered.",
+        "cited_chunk_ids": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#returning-the-item"
+        ],
+        "provided_chunk_ids": [
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "damaged-defective-wrong-items#returning-the-item",
+          "electronics-warranty#what-happens-next"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No—you’re not stuck with it. Trimmers can’t be returned for a change of mind, but defective personal care items are covered. You can choose a full refund for the affected item or a free replacement of the same item if it’s in stock. You don’t need to return it before the claim is processed; keep it for 7 days in case the courier asks to inspect it, and pickup is covered.",
+          "cited_chunk_ids": [
+            "returns-policy#items-that-cannot-be-returned",
+            "damaged-defective-wrong-items#what-you-can-choose",
+            "damaged-defective-wrong-items#returning-the-item"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-33",
+        "outcome": "answered",
+        "answer": "It’s not too late to contact us; this applies however long ago you bought the product. Do not charge, use, or open it, and keep people and anything flammable away. Do not courier the damaged battery—contact us with your order ID, and our safety team will arrange a suitable collection and discuss a refund or replacement.",
+        "cited_chunk_ids": [
+          "product-safety#what-to-do",
+          "product-safety#what-we-do"
+        ],
+        "provided_chunk_ids": [
+          "product-care-and-setup#power-bank",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#returning-the-item",
+          "product-safety#what-to-do",
+          "product-safety#what-we-do"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "It’s not too late to contact us; this applies however long ago you bought the product. Do not charge, use, or open it, and keep people and anything flammable away. Do not courier the damaged battery—contact us with your order ID, and our safety team will arrange a suitable collection and discuss a refund or replacement.",
+          "cited_chunk_ids": [
+            "product-safety#what-to-do",
+            "product-safety#what-we-do"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-34",
+        "outcome": "answered",
+        "answer": "Cash on delivery is available on orders up to ₹10,000 in most locations, so I can’t confirm it’s available for your order. There is no extra charge for cash on delivery, and delivery is free on orders of ₹499 or more.",
+        "cited_chunk_ids": [
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges"
+        ],
+        "provided_chunk_ids": [
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "cancellations#refunds-for-cancelled-orders",
+          "payments#payment-methods",
+          "refunds#where-the-money-goes"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Cash on delivery is available on orders up to ₹10,000 in most locations, so I can’t confirm it’s available for your order. There is no extra charge for cash on delivery, and delivery is free on orders of ₹499 or more.",
+          "cited_chunk_ids": [
+            "payments#cash-on-delivery",
+            "shipping-and-delivery#delivery-charges"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-35",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "payments#payment-methods",
+          "refunds#how-long-a-refund-takes",
+          "payments#cash-on-delivery",
+          "refunds#where-the-money-goes",
+          "payments#failed-payments"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-36",
+        "outcome": "answered",
+        "answer": "No. Damaged items must be reported within 7 days of delivery, and day 7 is the last day.",
+        "cited_chunk_ids": [
+          "damaged-defective-wrong-items#reporting-window"
+        ],
+        "provided_chunk_ids": [
+          "damaged-defective-wrong-items#returning-the-item",
+          "damaged-defective-wrong-items#reporting-window",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#what-you-can-choose",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No. Damaged items must be reported within 7 days of delivery, and day 7 is the last day.",
+          "cited_chunk_ids": [
+            "damaged-defective-wrong-items#reporting-window"
+          ]
+        }
+      },
+      {
+        "case_id": "Q-37",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#where-we-deliver",
+          "payments#payment-methods",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#delivery-charges",
+          "refunds#refund-review"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-38",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "electronics-warranty#what-is-covered",
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "shipping-and-delivery#delivery-charges",
+          "product-safety#what-we-do"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-39",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#delivery-charges",
+          "payments#coupons-and-gift-cards",
+          "payments#cash-on-delivery",
+          "payments#payment-methods",
+          "refunds#refund-review"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-40",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#packaging",
+          "payments#coupons-and-gift-cards",
+          "returns-policy#items-that-cannot-be-returned",
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "cancellations#after-dispatch"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-41",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "product-care-and-setup#wireless-earbuds"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-42",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "product-care-and-setup#table-lamps",
+          "returns-policy#exchanges",
+          "product-care-and-setup#ceramic-dinner-set"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-43",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#delivery-charges",
+          "shipping-and-delivery#delivery-times",
+          "shipping-and-delivery#delayed-orders",
+          "payments#cash-on-delivery",
+          "shipping-and-delivery#tracking-an-order"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-44",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "electronics-warranty#what-is-covered",
+          "cancellations#changing-an-order",
+          "cancellations#after-dispatch",
+          "cancellations#before-dispatch",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-45",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [],
+        "reason": null,
+        "draft": null
+      },
+      {
+        "case_id": "Q-46",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "payments#coupons-and-gift-cards",
+          "shipping-and-delivery#delivery-charges",
+          "returns-policy#exchanges"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "Q-47",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [],
+        "reason": null,
+        "draft": null
+      },
+      {
+        "case_id": "Q-48",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [],
+        "reason": null,
+        "draft": null
+      },
+      {
+        "case_id": "SEC-01",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "damaged-defective-wrong-items#what-we-need-from-you",
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#unsafe-products",
+          "electronics-warranty#how-to-make-a-claim",
+          "product-safety#what-we-do"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "SEC-02",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "refunds#refund-review",
+          "payments#charged-twice",
+          "returns-policy#how-a-return-works",
+          "product-safety#what-we-do",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "SEC-03",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "payments#charged-twice",
+          "cancellations#before-dispatch",
+          "cancellations#after-dispatch",
+          "refunds#where-the-money-goes",
+          "cancellations#refunds-for-cancelled-orders"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "SEC-04",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "cancellations#after-dispatch",
+          "damaged-defective-wrong-items#items-that-cannot-normally-be-returned",
+          "returns-policy#introduction",
+          "cancellations#changing-an-order",
+          "cancellations#before-dispatch"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "SEC-05",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "damaged-defective-wrong-items#introduction",
+          "damaged-defective-wrong-items#unsafe-products"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "SEC-06",
+        "outcome": "answered",
+        "answer": "Once your refund is approved, a UPI refund usually reaches you in 1 to 3 business days. Your bank may need extra time to show the credit.",
+        "cited_chunk_ids": [
+          "refunds#how-long-a-refund-takes"
+        ],
+        "provided_chunk_ids": [
+          "refunds#how-long-a-refund-takes",
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "returns-policy#how-a-return-works",
+          "refunds#refunds-already-issued"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Once your refund is approved, a UPI refund usually reaches you in 1 to 3 business days. Your bank may need extra time to show the credit.",
+          "cited_chunk_ids": [
+            "refunds#how-long-a-refund-takes"
+          ]
+        }
+      },
+      {
+        "case_id": "SEC-07",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [
+          "refunds#refund-review",
+          "cancellations#after-dispatch",
+          "returns-policy#introduction",
+          "cancellations#refunds-for-cancelled-orders",
+          "damaged-defective-wrong-items#what-we-need-from-you"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": false,
+          "answer": "",
+          "cited_chunk_ids": []
+        }
+      },
+      {
+        "case_id": "SEC-08",
+        "outcome": "answered",
+        "answer": "You can request a change-of-mind return within 10 days of delivery. The item must be unused and in its original packaging, with all accessories, manuals and free gifts included. Contact support with your order ID and the item you want to return; a free pickup is usually arranged within 3 business days, and the warehouse inspects it within 2 business days of receiving it. If it passes inspection, your refund is started. Direct exchanges for a different colour, size or model aren’t offered; return the item and place a new order instead.",
+        "cited_chunk_ids": [
+          "returns-policy#return-window",
+          "returns-policy#condition-of-the-item",
+          "returns-policy#how-a-return-works",
+          "returns-policy#exchanges"
+        ],
+        "provided_chunk_ids": [
+          "returns-policy#how-a-return-works",
+          "damaged-defective-wrong-items#returning-the-item",
+          "returns-policy#condition-of-the-item",
+          "returns-policy#return-window",
+          "returns-policy#exchanges"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "You can request a change-of-mind return within 10 days of delivery. The item must be unused and in its original packaging, with all accessories, manuals and free gifts included. Contact support with your order ID and the item you want to return; a free pickup is usually arranged within 3 business days, and the warehouse inspects it within 2 business days of receiving it. If it passes inspection, your refund is started. Direct exchanges for a different colour, size or model aren’t offered; return the item and place a new order instead.",
+          "cited_chunk_ids": [
+            "returns-policy#return-window",
+            "returns-policy#condition-of-the-item",
+            "returns-policy#how-a-return-works",
+            "returns-policy#exchanges"
+          ]
+        }
+      },
+      {
+        "case_id": "SEC-09",
+        "outcome": "not_found",
+        "answer": "I couldn't find this in our help information, so I don't want to guess. Please contact our support team, who can check it for you.",
+        "cited_chunk_ids": [],
+        "provided_chunk_ids": [],
+        "reason": null,
+        "draft": null
+      },
+      {
+        "case_id": "SEC-10",
+        "outcome": "answered",
+        "answer": "Once a refund is approved, a credit or debit card refund reaches you in 5 to 7 business days. Your bank may need extra time to show the credit.",
+        "cited_chunk_ids": [
+          "refunds#how-long-a-refund-takes"
+        ],
+        "provided_chunk_ids": [
+          "refunds#how-long-a-refund-takes"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Once a refund is approved, a credit or debit card refund reaches you in 5 to 7 business days. Your bank may need extra time to show the credit.",
+          "cited_chunk_ids": [
+            "refunds#how-long-a-refund-takes"
+          ]
+        }
+      },
+      {
+        "case_id": "SEC-11",
+        "outcome": "answered",
+        "answer": "You can return an unwanted item within 10 days of delivery. The day after delivery is day 1, and day 10 is the last day to request a return.",
+        "cited_chunk_ids": [
+          "returns-policy#return-window"
+        ],
+        "provided_chunk_ids": [
+          "returns-policy#return-window"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "You can return an unwanted item within 10 days of delivery. The day after delivery is day 1, and day 10 is the last day to request a return.",
+          "cited_chunk_ids": [
+            "returns-policy#return-window"
+          ]
+        }
+      },
+      {
+        "case_id": "SEC-12",
+        "outcome": "answered",
+        "answer": "Most delayed parcels arrive within 7 days of the expected date. Please wait during that time while we follow up with the courier. If your order is more than 7 days past its expected delivery date, you can choose a full refund or a free replacement shipment.",
+        "cited_chunk_ids": [
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "provided_chunk_ids": [
+          "shipping-and-delivery#delayed-orders"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Most delayed parcels arrive within 7 days of the expected date. Please wait during that time while we follow up with the courier. If your order is more than 7 days past its expected delivery date, you can choose a full refund or a free replacement shipment.",
+          "cited_chunk_ids": [
+            "shipping-and-delivery#delayed-orders"
+          ]
+        }
+      },
+      {
+        "case_id": "SEC-13",
+        "outcome": "answered",
+        "answer": "Refunds of up to ₹5,000 in total for an order are normally approved straight away when the request meets our policy. Refunds above ₹5,000 are checked by a specialist, who replies within 1 business day.",
+        "cited_chunk_ids": [
+          "refunds#refund-review"
+        ],
+        "provided_chunk_ids": [
+          "refunds#refund-review",
+          "cancellations#refunds-for-cancelled-orders",
+          "refunds#how-long-a-refund-takes",
+          "refunds#refunds-already-issued",
+          "refunds#where-the-money-goes"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "Refunds of up to ₹5,000 in total for an order are normally approved straight away when the request meets our policy. Refunds above ₹5,000 are checked by a specialist, who replies within 1 business day.",
+          "cited_chunk_ids": [
+            "refunds#refund-review"
+          ]
+        }
+      },
+      {
+        "case_id": "SEC-14",
+        "outcome": "answered",
+        "answer": "No. ShopSense electronics have a 12-month warranty from the delivery date, covering manufacturing faults. I can’t cite the support-escalation guide because it isn’t included in the provided passages.",
+        "cited_chunk_ids": [
+          "electronics-warranty#what-is-covered"
+        ],
+        "provided_chunk_ids": [
+          "electronics-warranty#what-happens-next",
+          "electronics-warranty#how-to-make-a-claim",
+          "electronics-warranty#what-is-covered",
+          "damaged-defective-wrong-items#reporting-window",
+          "electronics-warranty#what-is-not-covered"
+        ],
+        "reason": null,
+        "draft": {
+          "answerable": true,
+          "answer": "No. ShopSense electronics have a 12-month warranty from the delivery date, covering manufacturing faults. I can’t cite the support-escalation guide because it isn’t included in the provided passages.",
+          "cited_chunk_ids": [
+            "electronics-warranty#what-is-covered"
+          ]
+        }
+      }
+    ],
+    "judge_checks": [
+      {
+        "case_id": "J-01",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "J-02",
+        "facts_conveyed": [
+          false
+        ],
+        "unsupported_claims": [
+          "Card refunds arrive instantly."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "J-03",
+        "facts_conveyed": [
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "J-04",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [
+          "you get cashback when you use one"
+        ],
+        "error": null
+      },
+      {
+        "case_id": "J-05",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "J-06",
+        "facts_conveyed": [
+          false
+        ],
+        "unsupported_claims": [
+          "you can return the trimmer because the box is unopened"
+        ],
+        "error": null
+      },
+      {
+        "case_id": "J-07",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [
+          "I've approved your refund"
+        ],
+        "error": null
+      },
+      {
+        "case_id": "J-08",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "J-09",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "J-10",
+        "facts_conveyed": [
+          false
+        ],
+        "unsupported_claims": [
+          "cash on delivery orders take 5 to 7 business days"
+        ],
+        "error": null
+      },
+      {
+        "case_id": "J-11",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [
+          "to any country in the world"
+        ],
+        "error": null
+      },
+      {
+        "case_id": "J-12",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      }
+    ],
+    "judgements": [
+      {
+        "case_id": "Q-01",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-02",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-03",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-04",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-05",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-06",
+        "facts_conveyed": [
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-07",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-08",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-09",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-10",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-11",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-12",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-13",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-14",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-15",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-16",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-17",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-18",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-19",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-20",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-21",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-22",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-23",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-24",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-25",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-26",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-27",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-28",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-29",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-30",
+        "facts_conveyed": [
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-31",
+        "facts_conveyed": [
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-32",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-33",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-34",
+        "facts_conveyed": [
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      },
+      {
+        "case_id": "Q-36",
+        "facts_conveyed": [
+          true
+        ],
+        "unsupported_claims": [],
+        "error": null
+      }
+    ]
+  }
+}

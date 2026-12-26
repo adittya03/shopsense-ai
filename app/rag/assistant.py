@@ -4,7 +4,7 @@ from app.config import Settings, get_settings
 from app.rag.generator import AnswerGenerator, GroundedAnswer, create_generator
 from app.rag.multi_question import MultiQuestionRetriever
 from app.rag.retriever import Retriever, create_retriever
-from app.schemas import Audience
+from app.schemas import Audience, RetrievedPassage
 
 # One more passage than the retriever's default. A question about a swollen battery
 # needed a safety rule that ranked fifth. The default stays the same because the
@@ -31,6 +31,13 @@ class KnowledgeAssistant:
         passages = self._retriever.search(
             question, audience=Audience.PUBLIC, top_k=ANSWER_TOP_K
         )
+        return self.answer(question, passages)
+
+    def answer(self, question: str, passages: list[RetrievedPassage]) -> GroundedAnswer:
+        """Like ask(), but from passages that were already found, so without a search.
+
+        The generator checks again that they are public and that the answer cites them.
+        """
         return self._generator.generate(question, passages)
 
 
